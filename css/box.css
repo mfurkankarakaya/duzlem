@@ -1,0 +1,29 @@
+.cizgili { list-style: none; margin: 0; padding: 0; max-inline-size: 26rem; border: 6px solid var(--metin); }
+.cizgili li { padding: 0.6rem 0.85rem; background-color: var(--yuzey); font-weight: 600; border: 0 solid var(--metin); }
+.cizgili[data-kural="her"] li { border-width: 6px; }
+.cizgili[data-kural="alt"] li { border-block-end-width: 6px; }
+.cizgili[data-kural="ara"] li + li { border-block-start-width: 6px; }
+.cizgili[data-kural="her"] li, .cizgili[data-kural="alt"] li:last-child { border-color: var(--tasma); }
+
+.serit-kart { max-inline-size: 26rem; background-color: var(--bosluk); border: 2px solid var(--metin); }
+.serit-kart__b, .serit-kart__g { padding: 1rem; font-weight: 600; }
+.serit-kart__b { background-color: var(--metin); color: var(--koyu); }
+.serit-kart__g { background-color: var(--yuzey); }
+
+.ters { max-inline-size: 28rem; padding: 1.5rem; background-color: #e8ece6; color: #1b2624; }
+.ters h4 { margin: 0 0 0.5rem; font-size: 1.3rem; color: #1b2624; }
+.ters p { margin: 0 0 1rem; }
+.ters a { color: #0d5c75; display: inline-flex; align-items: center; min-block-size: 44px; }
+.ters i { display: block; block-size: 1rem; background-color: #1f7a4d; }
+.ters[data-tema="koyu"], .ters[data-tema="miras"] { background-color: #1b2624; color: #e8ece6; }
+.ters[data-tema="miras"] * { color: inherit; }
+.ters[data-tema="filtre"] { filter: invert(100%); }
+
+.yk { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); }
+.yk__k { padding: 1rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; }
+.yk__o { outline: 3px solid transparent; outline-offset: -3px; }
+.yk__b { border: 3px solid var(--metin); }
+.yk[data-mod="acik"] { background-color: #000; padding: 1rem; }
+.yk[data-mod="acik"] .yk__k { background-color: #000; color: #fff; }
+.yk[data-mod="acik"] .yk__o { outline-color: #fff; }
+.yk[data-mod="acik"] .yk__b { border-color: #fff; }

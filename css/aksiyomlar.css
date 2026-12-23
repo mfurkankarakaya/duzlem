@@ -1,0 +1,16 @@
+.okuma { min-block-size: 14rem; }
+.okuma p { margin: 0; line-height: 1.5; }
+
+.kapsam { --m: 24ch; }
+.kapsam [data-kap-ogesi] { display: grid; gap: 0.5rem; margin: 0; padding: 0.5rem; border: 2px solid var(--cizgi-guclu); }
+.kapsam ul { list-style: none; }
+.kapsam .kapsam__iki { grid-template-columns: 1fr 1fr; }
+.kapsam [data-metin] { margin: 0; padding-block: 0.35rem; padding-inline: 0.6rem; font-size: 1rem; line-height: 1.4; font-weight: 600; letter-spacing: 0; background-color: var(--kutu); color: var(--koyu); box-sizing: content-box; max-inline-size: none; min-inline-size: 0; }
+.kapsam h4[data-metin] { font-size: 1.15rem; }
+.kapsam [data-metin][data-hata] { background-color: var(--tasma); }
+.kapsam [data-kap-ogesi][data-hata] { border-color: var(--tasma); }
+
+.zar { min-block-size: 17rem; }
+.zar__ic { padding: 0.75rem; border: 1px dashed var(--cizgi-guclu); background-color: var(--yuzey); }
+.zar h4, .zar p { margin: 0; max-inline-size: 30ch; border-inline-end: 2px dashed var(--bosluk); overflow-wrap: break-word; line-height: 1.35; }
+.zar h4 { font-size: 1.6em; margin-block-end: 0.4em; }

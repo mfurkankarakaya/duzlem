@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack | Düzlem</title>
+<meta name="description" content="Öğelerin arasına boşluk koyan yerleşim: baykuş seçici, iç içe istifler, istisnalar ve bölme.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/stack.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-stack.js"></script>
+</head>
+<body data-konu="stack">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+  <h1>Stack <span class="karsilik">istif</span></h1>
+  <p class="giris">İki kart, aynı CSS. İkisinin de içi her yandan eşit olsun istiyoruz, öğeler arasında da aynı boşluk. Sarı doğru boşluk, mercan rengi fazlalık. Hangi kural <strong>iki kartı birden</strong> düzeltir?</p>
+  <figure class="deney">
+    <div class="deney__sahne">
+      <div class="tamir izli" id="tamir">
+        <div class="kart"><p>Prova pazartesiye alındı.</p><p>Salon aynı, saat 16.00.</p><p>Notalarını yanında getir.</p></div>
+        <div class="kart"><p>Konser için gerekenler:</p><ul><li>Koyu renk kıyafet</li><li>Nota dosyası</li></ul><div class="kart__dugme">Listeyi yazdır</div></div>
+      </div>
+    </div>
+    <div class="deney__alt istif istif-dar">
+      <div class="secim" role="group" aria-label="Uygulanacak kural" id="tamir-secim">
+        <button type="button" data-deger="son" aria-pressed="true">Paragrafın altına boşluk</button>
+        <button type="button" data-deger="sonuncu" aria-pressed="false">Sonuncuyu sıfırla</button>
+        <button type="button" data-deger="bas" aria-pressed="false">Boşluğu üste al</button>
+        <button type="button" data-deger="baykus" aria-pressed="false">Boşluğu karta ver</button>
+      </div>
+      <pre class="canli-kod" tabindex="0"><code id="tamir-kod"></code></pre>
+      <p class="sonuc" id="tamir-sonuc" aria-live="polite"></p>
+    </div>
+  </figure>
+</section>
+
+<section class="istif">
+  <h2>Boşluk öğenin değil, aranın malıdır</h2>
+  <p>Müzikte es, bir notanın parçası değildir; iki sesin arasındadır. <code>margin</code> da böyle: bir paragrafın kendi özelliği gibi yazılır ama aslında <strong>iki komşu arasındaki ilişkiyi</strong> anlatır. Paragraf, yanında kimin duracağını bilemez. Bunu bilen, onları bir arada tutan ebeveyndir.</p>
+  <p>Bu yüzden Stack boşluğu çocuklara tek tek değil, ortak kaptan dağıtır. Bir öğe eklendiğinde, silindiğinde ya da sırası değiştiğinde yeni kural yazmazsın.</p>
+</section>
+
+<nav aria-label="Bu sayfada">
+  <ul class="sayfada kume">
+    <li><a href="#baykus">Baykuşu oku</a></li>
+    <li><a href="#ic-ice">İç içe istifler</a></li>
+    <li><a href="#istisna">Bir öğeye ayrıcalık</a></li>
+    <li><a href="#bol">İstifi bölmek</a></li>
+    <li><a href="#kod">Kopyalanacak kod</a></li>
+  </ul>
+</nav>
+
+<section class="yan" id="baykus">
+  <div class="yan__kenar istif">
+    <h2>Baykuşu oku</h2>
+    <p><code>* + *</code> yan yana bakan iki göze benzediği için "baykuş" diye anılır. Seçiciyi soldan sağa parça parça kur; tarayıcının o an kimi seçtiğini mavi göreceksin.</p>
+    <p>Kilit nokta <code>+</code> işareti: "hemen önünde bir kardeşi olan". İlk çocuğun önünde kimse yoktur, bu yüzden boşluk almaz. Artık boşluğu sonradan silmen gerekmez, çünkü hiç oluşmaz.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne">
+        <div class="izli" id="secici">
+          <div class="stack agac"><div>1</div><div>2</div><div class="agac__dal">3<div>3a</div><div>3b</div></div><div>4</div></div>
+        </div>
+      </div>
+      <div class="deney__alt istif istif-dar">
+        <div class="secim" role="group" aria-label="Seçici" id="secici-secim">
+          <button type="button" data-deger=".stack" aria-pressed="true"><code>.stack</code></button>
+          <button type="button" data-deger=".stack > *" aria-pressed="false"><code>.stack &gt; *</code></button>
+          <button type="button" data-deger=".stack > * + *" aria-pressed="false"><code>.stack &gt; * + *</code></button>
+          <button type="button" data-deger=".stack * + *" aria-pressed="false"><code>.stack * + *</code></button>
+        </div>
+        <p class="sonuc" id="secici-sonuc" aria-live="polite"></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="yan" id="ic-ice">
+  <div class="yan__kenar istif">
+    <h2>İç içe istifler</h2>
+    <p>Yakın duran şeyleri birlikte görürüz. Müzikte de cümleyi böyle duyarız: kısa esler sesleri bağlar, uzun es yeni cümleyi başlatır. Formda etiketi alanına bağlayan çizgi değil, <strong>boşlukların farkıdır</strong>.</p>
+    <p>İki istif var. Dıştaki grupları ayırır, içteki etiketi alanına bağlar. İki boşluğu eşitle ve "Telefon" etiketinin hangi alana ait olduğunu anlamaya çalış.</p>
+    <p>Değerler satır yüksekliği cinsinden. Sayfada en çok metin satırı olduğundan, boşlukları da satırla ölçmek hepsini aynı vuruşa oturtur.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne">
+        <div class="form izli" id="form">
+          <div class="form__dis">
+            <div class="form__ic"><span>Ad soyad</span><i></i></div>
+            <div class="form__ic"><span>Telefon</span><i></i></div>
+            <div class="form__ic"><span>Çaldığın çalgı</span><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="deney__alt istif istif-dar">
+        <div class="ayar" id="form-dis"><label for="f-d">Gruplar arası</label><input id="f-d" type="range" min="0.25" max="2" step="0.25" value="1.25"><output for="f-d"></output></div>
+        <div class="ayar" id="form-ic"><label for="f-i">Etiket ile alan</label><input id="f-i" type="range" min="0.25" max="2" step="0.25" value="0.25"><output for="f-i"></output></div>
+        <p class="sonuc" id="form-sonuc" aria-live="polite"></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="yan" id="istisna">
+  <div class="yan__kenar istif">
+    <h2>Bir öğeye ayrıcalık</h2>
+    <p>Boşluğu özel özellik üzerinden verirsen, tek bir öğe kendi değerini isteyebilir. Kuralın geri kalanı bozulmaz.</p>
+    <pre data-kod="CSS"><code>.stack &gt; * + * {
+  margin-block-start: <mark>var(--space, 1rem)</mark>;
+}
+
+/* yalnız üstü açar */
+.ayri { --space: 2.5rem; }
+
+/* altını da açmak için komşusuna da ver */
+.ayri + * { --space: 2.5rem; }</code></pre>
+    <p>Bir öğeye dokun, ayrıcalığı ona ver.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne">
+        <div class="izli" id="istisna-sahne">
+          <div class="istisna" id="istisna-liste">
+            <button type="button" aria-pressed="false">Giriş</button>
+            <button type="button" aria-pressed="false">Birinci bölüm</button>
+            <button type="button" aria-pressed="true">Alıntı</button>
+            <button type="button" aria-pressed="false">İkinci bölüm</button>
+            <button type="button" aria-pressed="false">Kapanış</button>
+          </div>
+        </div>
+      </div>
+      <div class="deney__alt istif istif-dar">
+        <div class="secim" role="group" aria-label="Ayrıcalığın kapsamı" id="istisna-secim">
+          <button type="button" data-deger="ust" aria-pressed="true"><code>.ayri</code></button>
+          <button type="button" data-deger="iki" aria-pressed="false"><code>.ayri, .ayri + *</code></button>
+        </div>
+        <p class="sonuc" id="istisna-sonuc" aria-live="polite"></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="istif">
+  <h3>İç içe kullanırken <code>--space</code> tuzağı</h3>
+  <p>Boşluğu alan çocuktur, bu yüzden değer de çocuktan okunur. İçteki bir Stack'e <code>--space: 0.5rem</code> yazarsan yalnız kendi içini değil, <strong>dıştaki istifte aldığı boşluğu da</strong> küçültürsün. Üstelik özel özellikler torunlara miras kalır.</p>
+  <p><code>--space</code>⁠'i tek tek öğelerin ayrıcalığı için kullan. Bütün bir istifin aralığını değiştireceksen değeri kuralın içine yaz; o zaman yalnız kendi çocuklarına işler.</p>
+  <pre data-kod="CSS"><code>.stack-genis &gt; * + * { margin-block-start: 3rem; }
+.stack-dar &gt; * + * { margin-block-start: 0.5rem; }</code></pre>
+</section>
+
+<section class="yan" id="bol">
+  <div class="yan__kenar istif">
+    <h2>İstifi bölmek</h2>
+    <p>Üç duyurunun metni farklı uzunlukta, bu yüzden düğmeler farklı yerlerde bitiyor. Stack bir flex sütunu olduğundan <code>auto</code> kenar boşluğu, artan bütün yeri yay gibi doldurur ve kendinden sonrakileri dibe iter.</p>
+    <p>Yalnız bir şart var: <strong>artan yer olmalı</strong>. Kartın boyu içeriği kadarsa yayın açılacağı alan yoktur. Burada kartları eşit boya getiren, dıştaki ızgaradır.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne">
+        <div class="bol izli" id="bol-sahne">
+          <div class="bol__kart"><strong>Koro</strong><p>Her çarşamba.</p><span>Katıl</span></div>
+          <div class="bol__kart"><strong>Ritim atölyesi</strong><p>Bardak, masa ve ellerle çalıyoruz. Çalgı getirmen gerekmiyor.</p><span>Katıl</span></div>
+          <div class="bol__kart"><strong>Dinleme saati</strong><p>Ayda bir, bir albümü baştan sona dinliyoruz.</p><span>Katıl</span></div>
+        </div>
+      </div>
+      <div class="deney__alt istif istif-dar">
+        <div class="secim" role="group" aria-label="Nereden bölünsün" id="bol-secim">
+          <button type="button" data-deger="0" aria-pressed="true">Bölme</button>
+          <button type="button" data-deger="1" aria-pressed="false">1. öğeden sonra</button>
+          <button type="button" data-deger="2" aria-pressed="false">2. öğeden sonra</button>
+        </div>
+        <p class="sonuc" id="bol-sonuc" aria-live="polite"></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="istif" id="kod">
+  <h2>Kopyalanacak kod</h2>
+  <pre data-kod="CSS"><code>.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Önce dikey boşlukları sıfırla. Yalnız dikeyi: yatay bizim işimiz değil. */
+.stack &gt; * {
+  margin-block: 0;
+}
+
+/* Sonra yalnız önünde kardeşi olana ver */
+.stack &gt; * + * {
+  <mark>margin-block-start: var(--space, 1.5rem);</mark>
+}
+
+/* İsteğe bağlı: ikinci öğeden sonrasını dibe it */
+.stack-bol &gt; :nth-child(2) {
+  margin-block-end: auto;
+}</code></pre>
+  <pre data-kod="HTML"><code>&lt;div class="stack"&gt;
+  &lt;h2&gt;Başlık&lt;/h2&gt;
+  &lt;p&gt;Metin&lt;/p&gt;
+  &lt;button type="button"&gt;Düğme&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  <p>Öğeler anlamca bir listeyse gerçek <code>&lt;ul class="stack"&gt;</code> kullan. Başka bir öğe kullanman gerekiyorsa <code>role="list"</code> ve çocuklara <code>role="listitem"</code> ekle; ekran okuyucu kaç öğe olduğunu böyle söyler.</p>
+</section>
+
+<section class="istif">
+  <h2>Nerede kullanılır?</h2>
+  <p>Alt alta duran her yerde: yazı gövdesi, form, kart içi, sayfanın bölümleri. Bu sayfanın kendisi de iç içe Stack'lerden oluşuyor; bölümlerin arası büyük, paragrafların arası küçük bir istif.</p>
+  <p>Yan yana duran öğelerin arası Stack'in işi değildir. Onlar için <code>gap</code> kullanan Cluster ve Grid var.</p>
+</section>
+
+<section class="istif bugun">
+  <h2>Bugün</h2>
+  <p>Kitabın hazır Stack kodunda (s. 82) <code>var(--space, 1.5rem;)</code> yazıyor. Parantez içindeki noktalı virgül satırı geçersiz kılar ve bütün boşluklar sıfır olur. Yukarıdaki kod düzeltilmiş hâlidir.</p>
+  <p>Artık flex sütununda <code>gap</code> da var. Bütün aralar eşitse <code>.stack { gap: 1.5rem }</code> tek satırda aynı işi görür. Baykuşun üstünlüğü ayrıcalıklarda: <code>gap</code> bütün araları birden belirler, tek bir öğenin aralığını değiştiremez.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

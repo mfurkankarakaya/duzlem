@@ -1,0 +1,22 @@
+.iki { padding: 0.75rem; background-color: var(--yuzey); }
+.iki p { margin: 0 0 0.35rem; font-weight: 600; }
+.iki__f { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block-end: 1rem; }
+.iki__f > * { flex: 1 1 6.5rem; }
+.iki__g { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(6.5rem, 100%), 1fr)); }
+.iki__f > *, .iki__g > *, .sert > *, .azoge > * { padding: 0.75rem 0.5rem; background-color: var(--kutu); color: var(--koyu); font-weight: 700; text-align: center; }
+.iki__f > [data-hata] { background-color: var(--tasma); }
+
+.sert { display: grid; gap: 0.6rem; background-color: var(--yuzey); }
+.sert[data-tur="sert"] { grid-template-columns: repeat(auto-fit, minmax(calc(var(--enaz, 250) * 1px), 1fr)); }
+.sert[data-tur="yumusak"] { grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--enaz, 250) * 1px), 100%), 1fr)); }
+.sert[data-tasti] > * { background-color: var(--tasma); }
+
+.azoge { display: grid; gap: 0.6rem; min-block-size: 4rem; background-color: var(--yuzey); }
+.azoge[data-tur="fit"] { grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); }
+.azoge[data-tur="fill"] { grid-template-columns: repeat(auto-fill, minmax(min(6rem, 100%), 1fr)); }
+
+.kartlar { display: grid; gap: 0.75rem; padding: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
+.kartlar > * { display: flex; flex-direction: column; padding: 0.85rem; background-color: var(--yuzey); border: 1px solid var(--cizgi-guclu); }
+.kartlar b { font-size: 1.15rem; }
+.kartlar p { margin: 0.4rem 0 0.75rem; }
+.kartlar i { margin-block-start: auto; padding: 0.45rem; background-color: var(--kutu); color: var(--koyu); font-style: normal; font-weight: 700; text-align: center; }

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kompozisyon | Düzlem</title>
+<meta name="description" content="Büyük arayüzleri tek iş yapan küçük yerleşim parçalarından kurmak.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/yerlesimler.css">
+<link rel="stylesheet" href="../css/kompozisyon.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/kodlar.js"></script>
+<script defer src="../js/sayfa-kompozisyon.js"></script>
+</head>
+<body data-konu="kompozisyon">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Kompozisyon</h1>
+<p class="giris">Bir silme uyarısı, bir kayıt formu, bir sunum slaytı. Birbirine benzemeyen üç arayüz, aynı beş altı parçadan kurulabilir. Önce birini sökelim.</p>
+<figure class="deney"><div class="deney__sahne "><div class="sokum" id="sokum"><div class="box" data-rol="Box"><div class="stack" data-rol="Stack"><div class="cluster uclar" data-rol="Cluster"><strong>Kaydı sil</strong><span aria-hidden="true">✕</span></div><div class="center" data-rol="Center"><p>Prova kaydı kalıcı olarak silinecek. Devam edilsin mi?</p></div><div class="cluster saga" data-rol="Cluster"><span class="parca">Vazgeç</span><span class="parca">Sil</span></div></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Gösterilecek parça" id="sokum-secim"><button type="button" data-deger="" aria-pressed="true">Bütün</button><button type="button" data-deger="Box" aria-pressed="false">Box</button><button type="button" data-deger="Stack" aria-pressed="false">Stack</button><button type="button" data-deger="Cluster" aria-pressed="false">Cluster</button><button type="button" data-deger="Center" aria-pressed="false">Center</button></div><p class="sonuc" id="sokum-sonuc" aria-live="polite"></p></div></figure>
+</section>
+
+<section class="yan" id="isim">
+<div class="yan__kenar istif">
+<h2>İsim önce mi, iş önce mi?</h2>
+<p>Alışılmış yol, bileşene önce ad vermektir: <code>.diyalog</code>⁠, <code>.diyalog__baslik</code>⁠, <code>.diyalog__alt</code>⁠. Ad verdiğin anda içindeki bütün yerleşim kodu o ada kilitlenir. Sıradaki bileşen aynı boşluğa ihtiyaç duyar, ama onu ödünç alamaz; baştan yazarsın.</p>
+<p>Öteki yol önce <strong>işi</strong> sormaktır: bu parça ne yapıyor? "Alt alta dizip araya boşluk koyuyor." O hâlde o bir Stack, içinde diyalog da olsa fatura da olsa.</p>
+<p>Kaydırıcıyı çek. İlkellerin bir başlangıç bedeli var, sonra bileşen sayısı artsa da kod artmıyor.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="yaris" id="yaris"><p>Her bileşene kendi kodu</p><div class="yaris__cubuk"><i id="yaris-a"></i></div><p>On iki ilkel, sonra yalnız kompozisyon</p><div class="yaris__cubuk"><i id="yaris-b"></i></div></div></div><div class="deney__alt istif istif-dar"><div class="ayar" id="yaris-ayar"><label for="yaris-ayar-g">Bileşen sayısı</label><input id="yaris-ayar-g" type="range" min="1" max="24" step="1" value="3"><output for="yaris-ayar-g"></output></div><p class="sonuc" id="yaris-sonuc" aria-live="polite"></p></div><figcaption>Karşılaştırma için bileşen başına 15 satır yerleşim kodu varsaydık. İlkellerin satır sayısı bu sitedeki gerçek dosyadan sayılıyor.</figcaption></figure></div>
+</section>
+
+<section class="istif ">
+<h2>On iki ses, on iki yerleşim</h2>
+<p>Tek başına çalınan bir re sesi hüzünlü ya da neşeli değildir. Anlamı, öteki seslerle yan yana gelince kazanır. Bir oktavda on iki ses var ve bütün şarkılar onlardan çıkıyor.</p>
+<p>Yerleşim ilkelleri de böyle. "Stack" sana arayüzün ne olduğunu söylemez, yalnızca ne yaptığını söyler. Programlamadaki <code>true</code> değeri gibi: tek başına anlamsız, birleşince vazgeçilmez. Kitapta da hoş bir tesadüfle on iki tane var.</p>
+</section>
+
+<section class="yan" id="ayni-harfler">
+<div class="yan__kenar istif">
+<h2>Aynı harfler, başka sözcükler</h2>
+<p>Aşağıdaki üç arayüz aynı sınıfları kullanıyor. Birinden ötekine geçerken CSS'e tek satır eklenmiyor, yalnızca HTML'de iç içe geçiş sırası değişiyor.</p>
+<p>Kabı da daralt. Parçaların her biri kendi yerine göre davrandığından, bütün de uyum sağlıyor. Ekran genişliği sorgusu burada elle müdahale sayılır; sistem ona dayanmaz.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="uretim" data-genislik="560" data-en-az="200"><div id="uretim-ic"></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Arayüz" id="uretim-secim"><button type="button" data-deger="form" aria-pressed="true">Kayıt formu</button><button type="button" data-deger="slayt" aria-pressed="false">Slayt</button><button type="button" data-deger="diyalog" aria-pressed="false">Diyalog</button></div><pre class="canli-kod" tabindex="0"><code id="uretim-agac"></code></pre><p class="sonuc" id="uretim-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif ">
+<h2>Her parçaya tek sorumluluk</h2>
+<p>Bir ilkeli iyi yapan, yapmadıklarıdır. Stack renk vermez. Box komşusuyla arasındaki boşluğa karışmaz. Center dikey boşluğa dokunmaz. Sınırlar net olduğu için hangisini hangisinin içine koyarsan koy, birbirlerinin işini bozmazlar.</p>
+<p>Programcılar buna "kalıtım yerine kompozisyon" der: ortak bir atadan türetmek yerine bağımsız parçaları yan yana getirmek.</p>
+<pre data-kod="HTML"><code>&lt;div class="box"&gt;
+  &lt;div class="stack"&gt;
+    &lt;h2&gt;Kaydı sil&lt;/h2&gt;
+    &lt;p&gt;Prova kaydı kalıcı olarak silinecek.&lt;/p&gt;
+    &lt;div class="cluster"&gt;
+      &lt;button type="button"&gt;Vazgeç&lt;/button&gt;
+      &lt;button type="button"&gt;Sil&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>Hepsini bu parçalarla kurabilir misin? Hayır. Özel bir harita ya da piyano klavyesi kendi kodunu ister. Ama gündelik arayüzlerin büyük bölümü bu on ikiden çıkar ve özel kodun yalnızca gerçekten özel olana kalır.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Kitap ilkelleri özel öğeler (⁠<code>&lt;stack-l&gt;</code>⁠) olarak da sunar. Bu sitede yalın sınıflar kullanıyoruz: JavaScript çalışmasa da yerleşim bozulmaz, HTML'in anlamı da değişmez. Fikir aynı kalır.</p>
+<p>Kitap yazılırken yalnızca bir öneri olan <code>@container</code> sorguları artık güncel tarayıcılarda var. Yine de bunlar elle müdahaledir: önce ilkelin kendi kararını vermesine izin ver, yetmezse sorgu yaz.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

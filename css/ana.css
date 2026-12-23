@@ -1,0 +1,11 @@
+/* Açılıştaki küçük site: Cluster + Sidebar + Grid, hepsi kendi kabına bakar */
+.koro { background-color: var(--yuzey); display: flex; flex-direction: column; gap: 1rem; padding: 1rem; }
+.koro__ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; }
+.koro__ust strong { font-size: 1.15rem; }
+.koro__menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; color: var(--metin-ikincil); }
+.koro__govde { display: flex; flex-wrap: wrap; gap: 1rem; }
+.koro__yan { flex: 1 1 9rem; display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem; background-color: var(--metin); color: var(--koyu); font-weight: 500; }
+.koro__ana { flex: 999 1 0; min-inline-size: 58%; display: flex; flex-direction: column; gap: 0.75rem; }
+.koro__baslik { font-size: 1.35rem; line-height: 1.2; }
+.koro__kartlar { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr)); }
+.koro__kartlar span { padding: 0.9rem 0.6rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; }

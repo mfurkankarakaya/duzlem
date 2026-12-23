@@ -1,0 +1,31 @@
+.cekis { display: flex; gap: 16px; }
+/* Dolgu içteki öğelerde: flex-basis: 0 gerçekten 0 olsun ki sayılar tutsun */
+.cekis > * { min-inline-size: 0; padding-block: 0.75rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; overflow: hidden; }
+.cekis b, .cekis span { display: block; padding-inline: 0.6rem; }
+.cekis__y { flex: 1 1 160px; background-image: linear-gradient(to right, transparent 160px, var(--bosluk) 160px); }
+.cekis__a { flex: 1 1 0; }
+
+.kirilma { display: flex; flex-wrap: wrap; gap: 16px; background-color: var(--bosluk); }
+.kirilma > * { padding: 1.25rem 0.75rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; }
+.kirilma > :first-child { flex: 1 1 var(--yan, 100px); }
+.kirilma > :last-child { flex: 999 1 0; min-inline-size: var(--min, 50%); }
+
+.ikiyer { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.ikiyer__k { padding: 0.75rem; border: 1px dashed var(--cizgi-guclu); }
+.kunye { display: flex; gap: 0.75rem; }
+.kunye i { block-size: 5rem; background-color: var(--kutu); background-image: radial-gradient(circle at 50% 35%, var(--koyu) 0 18%, transparent 19%), radial-gradient(ellipse at 50% 100%, var(--koyu) 0 34%, transparent 35%); }
+.kunye p { margin: 0; }
+.ikiyer[data-tur="ekran"] .kunye i { flex: 0 0 5rem; }
+.ikiyer[data-tur="ekran"] .kunye p { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.ikiyer[data-tur="kap"] .kunye { flex-wrap: wrap; }
+.ikiyer[data-tur="kap"] .kunye i { flex: 1 1 5rem; }
+.ikiyer[data-tur="kap"] .kunye p { flex: 999 1 0; min-inline-size: 60%; }
+
+.kul { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0.75rem; background-color: var(--yuzey); align-items: flex-start; }
+.kul[data-esit] { align-items: stretch; }
+.kul > * { background-color: var(--kutu); color: var(--koyu); font-weight: 600; padding: 0.75rem; }
+.kul p { margin: 0; }
+.kul__yan { flex-grow: 1; }
+.kul__ana { flex: 999 1 0; min-inline-size: var(--min, 50%); }
+.kul__alan { background-color: var(--cukur); color: var(--metin); font-weight: 400; border: 1px solid var(--cizgi-guclu); }
+.kul__resim { min-block-size: 5rem; background-image: radial-gradient(circle at 50% 40%, var(--koyu) 0 1.1rem, transparent 1.15rem); }

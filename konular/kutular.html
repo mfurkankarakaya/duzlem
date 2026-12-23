@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kutular | Düzlem</title>
+<meta name="description" content="Kutu modeli, box-sizing, display, mantıksal özellikler ve öneri veren CSS.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/kutular.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-kutular.js"></script>
+</head>
+<body data-konu="kutular">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+  <h1>Kutular</h1>
+  <p class="giris">Tarayıcı bir sayfaya baktığında yuvarlak düğme, eğik fotoğraf ya da paragraf görmez. Yan yana ve alt alta duran dikdörtgenler görür. Yerleşim, bu dikdörtgenleri düzenleme işidir.</p>
+  <figure class="deney">
+    <div class="deney__sahne">
+      <div class="rontgen" id="rontgen">
+        <div class="rontgen__resim" data-ad="resim"></div>
+        <div class="rontgen__metin" data-ad="div">
+          <h3 data-ad="h3">Derya Aksoy</h3>
+          <p data-ad="p">Viyola çalıyor, cumartesileri <a data-ad="a" href="#rontgen">oda müziği topluluğunda prova yapıyor</a> ve yeni üyeler arıyor.</p>
+          <span class="rontgen__dugme" data-ad="span">Mesaj gönder</span>
+        </div>
+      </div>
+    </div>
+    <div class="deney__alt istif istif-dar">
+      <div class="secim" role="group" aria-label="Görünüm" id="rontgen-secim">
+        <button type="button" data-deger="goz" aria-pressed="true">Senin gözünle</button>
+        <button type="button" data-deger="tarayici" aria-pressed="false">Tarayıcının gözüyle</button>
+      </div>
+      <p class="sonuc" id="rontgen-sonuc" aria-live="polite"></p>
+    </div>
+  </figure>
+</section>
+
+<nav aria-label="Bu sayfada">
+  <ul class="sayfada kume">
+    <li><a href="#olcu">İki farklı ölçme biçimi</a></li>
+    <li><a href="#yuzde-yuz">%100 tuzağı</a></li>
+    <li><a href="#display">Paragraf mı, sözcük mü?</a></li>
+    <li><a href="#baglam">Ebeveynin sözü</a></li>
+    <li><a href="#mantiksal">Sol ve sağın yalanı</a></li>
+    <li><a href="#oneri">Emir ve öneri</a></li>
+  </ul>
+</nav>
+
+<section class="yan" id="olcu">
+  <div class="yan__kenar istif">
+    <h2>İki farklı ölçme biçimi</h2>
+    <p>Bir kutunun dört katmanı var: içerik, <code>padding</code>⁠, <code>border</code>⁠, <code>margin</code>⁠. "Genişliği 160 piksel olsun" dediğinde soru şu: <strong>hangi katmana kadar?</strong></p>
+    <p><code>content-box</code> yalnızca içeriği ölçer, geri kalanı dışına ekler. Kargoya "kitabın boyu 20 cm" deyip ambalajı söylememek gibi. <code>border-box</code> ise kapıdan geçecek koliyi ölçer.</p>
+    <p>Kaydırıcıları oynat. Yalnızca biri sözünde duracak.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne">
+        <div class="olcu" id="olcu-sahne">
+          <p class="olcu__ad"><code>content-box</code></p>
+          <div class="olcu__kutu olcu__content">içerik</div>
+          <p class="olcu__ad"><code>border-box</code></p>
+          <div class="olcu__kutu olcu__border">içerik</div>
+        </div>
+      </div>
+      <div class="deney__alt istif istif-dar">
+        <div class="ayar" id="olcu-padding"><label for="o-p">padding</label><input id="o-p" type="range" min="0" max="32" value="20"><output for="o-p"></output></div>
+        <div class="ayar" id="olcu-border"><label for="o-b">border</label><input id="o-b" type="range" min="0" max="12" value="4"><output for="o-b"></output></div>
+        <p class="sonuc" id="olcu-sonuc" aria-live="polite"></p>
+      </div>
+      <figcaption>Kesikli çizgi istediğin genişliği gösterir: <code>inline-size: 160px</code>⁠.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="istif">
+  <h3>Bu yüzden neredeyse her projenin ilk kuralı aynıdır</h3>
+  <pre data-kod="CSS"><code>*,
+*::before,
+*::after {
+  <mark>box-sizing: border-box;</mark>
+}</code></pre>
+  <p>Kural geneldir, istisnası da olur. Center yerleşiminde ölçülen şey metnin kendisidir: satır 60 karakterde kalsın, kenar boşluğu bunun <em>dışına</em> eklensin istersin. Orada bilerek <code>content-box</code>⁠'a dönülür. CSS'te istisna yazmak hata düzeltmek değildir; dil bunun için tasarlandı.</p>
+</section>
+
+<section class="yan" id="yuzde-yuz">
+  <div class="yan__kenar istif">
+    <h2>%100 tuzağı</h2>
+    <p>Bir kartın içindeki arama kutusu sağdan taşıyor. Kuralı yazan kişi "ebeveynin kadar geniş ol" demek istemiş. Kod şu:</p>
+    <pre data-kod="CSS"><code>.alan {
+  box-sizing: content-box;
+  inline-size: 100%;
+  padding: 1rem;
+}</code></pre>
+    <p>Üç onarım önerisi var. Hepsini dene; biri sorunu çözmüş gibi yapıyor.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne tuzak-sahne">
+        <div class="tuzak" id="tuzak"><div class="tuzak__alan" id="tuzak-alan">Notalarda ara: <span>hicaz peşrev, Tanburi Cemil Bey</span></div></div>
+      </div>
+      <div class="deney__alt istif istif-dar">
+        <div class="secim" role="group" aria-label="Onarım seç" id="tuzak-secim">
+          <button type="button" data-deger="bozuk" aria-pressed="true">Bozuk hâli</button>
+          <button type="button" data-deger="gizle" aria-pressed="false">Karta <code>overflow: hidden</code></button>
+          <button type="button" data-deger="border" aria-pressed="false">Alana <code>border-box</code></button>
+          <button type="button" data-deger="auto" aria-pressed="false"><code>inline-size</code> satırını sil</button>
+        </div>
+        <p class="sonuc" id="tuzak-sonuc" aria-live="polite"></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="yan" id="display">
+  <div class="yan__kenar istif">
+    <h2>Paragraf mı, sözcük mü?</h2>
+    <p>Bir metin sayfasını düşün. Paragraflar alt alta dizilir ve satırı boydan boya kaplar. Sözcükler yan yana dizilir, sığmayınca alt satıra geçer.</p>
+    <p><code>display</code> bir öğeye bunlardan hangisi gibi davranacağını söyler: <code>block</code> paragraf, <code>inline</code> sözcük, <code>inline-block</code> ise satır içine konmuş bir pul. <code>none</code> öğeyi sayfadan, ekran okuyucular dahil herkesten siler.</p>
+    <p>Mavi parçanın ölçüleri hiç değişmiyor. Yalnızca <code>display</code> değişiyor.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne">
+        <p class="dizgi">Koro bu akşam üç parça çalışacak. İlk parça <span id="dizgi-parca">iki sesli bir türkü</span> olacak, ardından kısa bir kanon gelecek. Son parçayı herkes ezbere bildiği için onu en sona bıraktık. Prova bitince salonu birlikte toplayacağız.</p>
+      </div>
+      <div class="deney__alt istif istif-dar">
+        <div class="secim" role="group" aria-label="display değeri" id="dizgi-secim">
+          <button type="button" data-deger="inline" aria-pressed="true"><code>inline</code></button>
+          <button type="button" data-deger="inline-block" aria-pressed="false"><code>inline-block</code></button>
+          <button type="button" data-deger="block" aria-pressed="false"><code>block</code></button>
+          <button type="button" data-deger="none" aria-pressed="false"><code>none</code></button>
+        </div>
+        <p class="sonuc" id="dizgi-sonuc" aria-live="polite"></p>
+      </div>
+      <figcaption>Mavi parçada her zaman <code>inline-size: 14rem</code> ve <code>padding: 0.75rem 1rem</code> yazıyor.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="yan" id="baglam">
+  <div class="yan__kenar istif">
+    <h2>Ebeveynin sözü</h2>
+    <p>Bazı <code>display</code> değerleri öğenin kendisini değil, <strong>çocuklarının</strong> davranışını değiştirir. <code>flex</code> ya da <code>grid</code> yazdığın kutu dışarıdan hâlâ sıradan bir bloktur; içeride ise yeni kurallar geçerlidir. Buna biçimlendirme bağlamı denir.</p>
+    <p>On iki yerleşimin çoğu böyle kurulur: tek bir ebeveyn, içindekilerin nasıl dizileceğini belirler.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne">
+        <div data-kap id="baglam-kap" data-genislik="460" data-en-az="180">
+          <div class="baglam" id="baglam-kutu"><div>keman</div><div>viyolonsel</div><div>ney</div><div>kontrbas</div></div>
+        </div>
+      </div>
+      <div class="deney__alt istif istif-dar">
+        <div class="secim" role="group" aria-label="Ebeveynin display değeri" id="baglam-secim">
+          <button type="button" data-deger="block" aria-pressed="true"><code>block</code></button>
+          <button type="button" data-deger="flex" aria-pressed="false"><code>flex</code></button>
+          <button type="button" data-deger="grid" aria-pressed="false"><code>grid</code></button>
+        </div>
+        <p class="sonuc" id="baglam-sonuc" aria-live="polite"></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="istif" id="mantiksal">
+  <div class="yan">
+    <div class="yan__kenar istif">
+      <h2>Sol ve sağın yalanı</h2>
+      <p>İkon ile yazı arasına boşluk koyacaksın. Akla ilk gelen <code>margin-right</code>⁠. Türkçe ve İngilizcede işe yarar, çünkü yazının sonu sağdadır.</p>
+      <p>Arapçada yazının sonu soldadır. Dikey yazılan Japoncada ise aşağıdadır. "Sağ" hiç değişmez ama ihtiyacın olan yer değişir. <code>margin-inline-end</code> bir yön değil, bir <strong>anlam</strong> söyler: "yazı akışında, öğenin bittiği yer".</p>
+      <p>Yazı yönünü değiştir, sarı boşluğun nereye düştüğüne bak.</p>
+    </div>
+    <div class="yan__ana">
+      <figure class="deney">
+        <div class="deney__sahne">
+          <div class="yon">
+            <div class="pusula" id="pusula">
+              <span data-kenar="ust"></span><span data-kenar="sol"></span>
+              <div class="pusula__orta" aria-hidden="true"></div>
+              <span data-kenar="sag"></span><span data-kenar="alt"></span>
+            </div>
+            <div class="yon__ornekler">
+              <div class="istif istif-dar"><p><code>margin-right</code></p><div class="yon__satir izli"><div class="rozet" id="rozet-f"><i></i><span></span></div></div></div>
+              <div class="istif istif-dar"><p><code>margin-inline-end</code></p><div class="yon__satir izli"><div class="rozet" id="rozet-m"><i></i><span></span></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="deney__alt istif istif-dar">
+          <div class="secim" role="group" aria-label="Yazı yönü" id="yon-secim">
+            <button type="button" data-deger="ltr" aria-pressed="true">Soldan sağa</button>
+            <button type="button" data-deger="rtl" aria-pressed="false">Sağdan sola</button>
+            <button type="button" data-deger="dikey" aria-pressed="false">Yukarıdan aşağıya</button>
+          </div>
+          <p class="sonuc" id="yon-sonuc" aria-live="polite"></p>
+        </div>
+      </figure>
+    </div>
+  </div>
+  <h3>Küçük sözlük</h3>
+  <p><code>inline</code> yazının aktığı eksen, <code>block</code> paragrafların dizildiği eksendir. Gerisi bu ikisinden türer.</p>
+  <div class="tablo-kap" tabindex="0" role="region" aria-label="Fiziksel ve mantıksal özellikler">
+    <table>
+      <thead><tr><th scope="col">Alışık olduğun</th><th scope="col">Mantıksal karşılığı</th></tr></thead>
+      <tbody>
+        <tr><td><code>width</code>⁠, <code>max-width</code></td><td><code>inline-size</code>⁠, <code>max-inline-size</code></td></tr>
+        <tr><td><code>height</code>⁠, <code>min-height</code></td><td><code>block-size</code>⁠, <code>min-block-size</code></td></tr>
+        <tr><td><code>margin-top</code> / <code>margin-bottom</code></td><td><code>margin-block-start</code> / <code>margin-block-end</code></td></tr>
+        <tr><td><code>padding-left</code> ve <code>padding-right</code></td><td><code>padding-inline</code></td></tr>
+        <tr><td><code>top</code> / <code>left</code></td><td><code>inset-block-start</code> / <code>inset-inline-start</code></td></tr>
+        <tr><td><code>text-align: left</code></td><td><code>text-align: start</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="yan" id="oneri">
+  <div class="yan__kenar istif">
+    <h2>Emir ve öneri</h2>
+    <p>İçerik su gibidir: kabı daraltırsan yükselir. Kendi hâline bırakılan kutu bunu bilir, çünkü <code>block-size</code> değeri <code>auto</code>⁠'dur ve boyunu içindekinden alır.</p>
+    <p>Sorun, boyu sen dayattığında başlar. İlk kutu <code>block-size</code> ile emir alıyor, ikincisi <code>min-block-size</code> ile öneri. Geniş kapta ikisi de aynı görünür. Kabı daralt, ardından bir de üstteki <strong>A+</strong> düğmesiyle yazıyı büyüt.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne">
+        <div data-kap id="oneri-kap" data-genislik="700" data-en-az="200">
+          <div class="oneri">
+            <div class="oneri__kutu" id="oneri-emir"><p><strong>Emir</strong> Saat 18.00'de sahne arkasında buluşalım, notaları unutma.</p></div>
+            <div class="oneri__kutu" id="oneri-oneri"><p><strong>Öneri</strong> Saat 18.00'de sahne arkasında buluşalım, notaları unutma.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="deney__alt istif istif-dar"><p class="sonuc" id="oneri-sonuc" aria-live="polite"></p></div>
+    </figure>
+  </div>
+</section>
+
+<section class="istif">
+  <pre data-kod="CSS"><code>/* Emir: içerik büyürse taşar */
+.kart { block-size: 7rem; }
+
+/* Öneri: en az bu kadar, gerekirse daha fazla */
+.kart { <mark>min-block-size: 7rem;</mark> }</code></pre>
+  <p>Bundan sonraki her yerleşimde aynı tutumu göreceksin. Kapak bir <code>min-block-size</code> önerir, yan sütun bir <code>flex-basis</code>⁠. Son kararı, okuyanın ekranını ve ayarlarını bilen tek taraf verir: tarayıcı.</p>
+</section>
+
+<section class="istif bugun">
+  <h2>Bugün</h2>
+  <p>Kitap satır içi öğelerde yalnızca yatay <code>padding</code> ve <code>margin</code> kullanılabildiğini söyler. Yukarıda gördüğün gibi dikey <code>padding</code> aslında boyanır; yalnızca satırların arasını açmaz. Dikey <code>margin</code> ise gerçekten etkisizdir.</p>
+  <p>Mantıksal özelliklerin tek yönlü olanları da kısa yazımları da (⁠<code>margin-inline</code>⁠, <code>inset-block</code>⁠) artık bütün güncel tarayıcılarda var. Geride kalan birkaç köşe: taşma için eski tarayıcılarda hâlâ <code>overflow-x</code> yazmak, gölge ve gradyanlarda fiziksel yön kullanmak gerekiyor. Bu site de öyle yapıyor.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

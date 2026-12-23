@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame | Düzlem</title>
+<meta name="description" content="Oranı sabit bir pencere: içerik kırpılır, bozulmaz.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/frame.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-frame.js"></script>
+</head>
+<body data-konu="frame">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Frame <span class="karsilik">çerçeve</span></h1>
+<p class="giris">Fotoğrafçı kadraj yaparken dünyayı değiştirmez, nereye bakacağını seçer. Frame de resmi ezmez, üstüne belli oranda bir pencere koyar. Pencereyi parmağınla ya da fareyle sürükle, oranını değiştir.</p>
+<figure class="deney"><div class="deney__sahne "><div class="kadraj"><div class="kadraj__tam" id="kadraj-tam"><img class="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 width=%22600%22 height=%22400%22 preserveAspectRatio=%22none%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%2323405a%22/%3E%3Ccircle cx=%22470%22 cy=%2295%22 r=%2242%22 fill=%22%23f3e3b5%22/%3E%3Cpath d=%22M0 290 130 190 250 280 380 165 600 300V400H0Z%22 fill=%22%231b2f42%22/%3E%3Cpath d=%22M0 330Q150 290 300 325T600 318V400H0Z%22 fill=%22%233b6b57%22/%3E%3Cg fill=%22%23e9b65c%22%3E%3Ccircle cx=%22165%22 cy=%22212%22 r=%2220%22/%3E%3Cpath d=%22M137 238h56l14 92h-84z%22/%3E%3C/g%3E%3Cpath d=%22M118 292 236 222%22 stroke=%22%235b3216%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%22142%22 cy=%22282%22 rx=%2230%22 ry=%2219%22 transform=%22rotate%28-30 142 282%29%22 fill=%22%23a8622e%22/%3E%3Ccircle cx=%22146%22 cy=%22280%22 r=%225%22 fill=%22%235b3216%22/%3E%3Cpath d=%22M520 330v-46l-16 22h32l-16-40%22 stroke=%22%231b2f42%22 stroke-width=%2210%22 fill=%22%231b2f42%22/%3E%3C/svg%3E" alt="Gece, dağların önünde bağlama çalan biri" width="600" height="400" draggable="false"><div class="kadraj__p" id="kadraj-p"></div></div><div class="kadraj__son"><p>Sayfada görünen</p><div class="kadraj__c" id="kadraj-c"><img class="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 width=%22600%22 height=%22400%22 preserveAspectRatio=%22none%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%2323405a%22/%3E%3Ccircle cx=%22470%22 cy=%2295%22 r=%2242%22 fill=%22%23f3e3b5%22/%3E%3Cpath d=%22M0 290 130 190 250 280 380 165 600 300V400H0Z%22 fill=%22%231b2f42%22/%3E%3Cpath d=%22M0 330Q150 290 300 325T600 318V400H0Z%22 fill=%22%233b6b57%22/%3E%3Cg fill=%22%23e9b65c%22%3E%3Ccircle cx=%22165%22 cy=%22212%22 r=%2220%22/%3E%3Cpath d=%22M137 238h56l14 92h-84z%22/%3E%3C/g%3E%3Cpath d=%22M118 292 236 222%22 stroke=%22%235b3216%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%22142%22 cy=%22282%22 rx=%2230%22 ry=%2219%22 transform=%22rotate%28-30 142 282%29%22 fill=%22%23a8622e%22/%3E%3Ccircle cx=%22146%22 cy=%22280%22 r=%225%22 fill=%22%235b3216%22/%3E%3Cpath d=%22M520 330v-46l-16 22h32l-16-40%22 stroke=%22%231b2f42%22 stroke-width=%2210%22 fill=%22%231b2f42%22/%3E%3C/svg%3E" alt="Gece, dağların önünde bağlama çalan biri" width="600" height="400" draggable="false"></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Oran" id="kadraj-secim"><button type="button" data-deger="16/9" aria-pressed="true">16 : 9</button><button type="button" data-deger="4/3" aria-pressed="false">4 : 3</button><button type="button" data-deger="1/1" aria-pressed="false">1 : 1</button><button type="button" data-deger="9/16" aria-pressed="false">9 : 16</button></div><div class="ayar" id="kadraj-x"><label for="kadraj-x-g">Yatay konum</label><input id="kadraj-x-g" type="range" min="0" max="100" step="1" value="50"><output for="kadraj-x-g"></output></div><div class="ayar" id="kadraj-y"><label for="kadraj-y-g">Dikey konum</label><input id="kadraj-y-g" type="range" min="0" max="100" step="1" value="50"><output for="kadraj-y-g"></output></div><p class="sonuc" id="kadraj-sonuc" aria-live="polite"></p></div></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#uydur">Ezmek, sığdırmak, kırpmak</a></li><li><a href="#yazi">Resim yoksa</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Değişmeyen tek şey: ilişki</h2>
+<p>Bir resmin genişliğini önceden bilemezsin, kap ne verirse o olur. Yüksekliğini de bilemezsin. Ama ikisinin <strong>oranını</strong> bilebilirsin. Oktavın iki ucundaki sesler hangi perdeden başlarsan başla 2:1 kalır; çerçevede de 16:9 hep 16:9'dur.</p>
+<p>Kendi hâline bırakılan resim, dosyasından gelen oranı kullanır; <code>max-inline-size: 100%</code> ile kaptan taşmaması yeter. Frame, oranı <strong>sen</strong> belirlemek istediğinde gerekir: farklı boyda yüklenmiş resimlerden düzenli bir kart listesi yapmak gibi.</p>
+</section>
+
+<section class="yan" id="uydur">
+<div class="yan__kenar istif">
+<h2>Ezmek, sığdırmak, kırpmak</h2>
+<p>Resmin oranı ile pencerenin oranı tutmayınca üç seçenek var. <code>fill</code> resmi ezer. <code>contain</code> tamamını gösterir, kenarlarda boşluk bırakır. <code>cover</code> pencereyi doldurur, fazlasını kırpar.</p>
+<p>Ezilmiş bir yüz her zaman yanlıştır. Kapak görsellerinde <code>cover</code>⁠, logolarda ve nota sayfalarında <code>contain</code> uygundur, çünkü onların kenarı da içeriktir.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="uydur" id="uydur-k"><img class="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 width=%22600%22 height=%22400%22 preserveAspectRatio=%22none%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%2323405a%22/%3E%3Ccircle cx=%22470%22 cy=%2295%22 r=%2242%22 fill=%22%23f3e3b5%22/%3E%3Cpath d=%22M0 290 130 190 250 280 380 165 600 300V400H0Z%22 fill=%22%231b2f42%22/%3E%3Cpath d=%22M0 330Q150 290 300 325T600 318V400H0Z%22 fill=%22%233b6b57%22/%3E%3Cg fill=%22%23e9b65c%22%3E%3Ccircle cx=%22165%22 cy=%22212%22 r=%2220%22/%3E%3Cpath d=%22M137 238h56l14 92h-84z%22/%3E%3C/g%3E%3Cpath d=%22M118 292 236 222%22 stroke=%22%235b3216%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%22142%22 cy=%22282%22 rx=%2230%22 ry=%2219%22 transform=%22rotate%28-30 142 282%29%22 fill=%22%23a8622e%22/%3E%3Ccircle cx=%22146%22 cy=%22280%22 r=%225%22 fill=%22%235b3216%22/%3E%3Cpath d=%22M520 330v-46l-16 22h32l-16-40%22 stroke=%22%231b2f42%22 stroke-width=%2210%22 fill=%22%231b2f42%22/%3E%3C/svg%3E" alt="Gece, dağların önünde bağlama çalan biri" width="600" height="400" draggable="false"></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="object-fit" id="uydur-secim"><button type="button" data-deger="cover" aria-pressed="true"><code>cover</code></button><button type="button" data-deger="contain" aria-pressed="false"><code>contain</code></button><button type="button" data-deger="fill" aria-pressed="false"><code>fill</code></button></div><p class="sonuc" id="uydur-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="yazi">
+<div class="yan__kenar istif">
+<h2>Resim yoksa</h2>
+<p><code>object-fit</code> yalnız resim ve video gibi dışarıdan gelen öğelerde çalışır. Sıradan bir öğe için aynı işi flex görür: ortala, taşanı gizle. Böylece resmi olmayan kart da listede aynı oranda durur.</p>
+<p>Dikkat: resimde kırpılan kenar kayıp sayılmaz, yazıda sayılır. Metin uzunsa okuyan onun devamı olduğunu bile bilemez. Çerçeveye yalnızca kısa yazı koy.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="yazili" id="yazili-k"><div class="yazili__c"><img class="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 width=%22600%22 height=%22400%22 preserveAspectRatio=%22none%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%2323405a%22/%3E%3Ccircle cx=%22470%22 cy=%2295%22 r=%2242%22 fill=%22%23f3e3b5%22/%3E%3Cpath d=%22M0 290 130 190 250 280 380 165 600 300V400H0Z%22 fill=%22%231b2f42%22/%3E%3Cpath d=%22M0 330Q150 290 300 325T600 318V400H0Z%22 fill=%22%233b6b57%22/%3E%3Cg fill=%22%23e9b65c%22%3E%3Ccircle cx=%22165%22 cy=%22212%22 r=%2220%22/%3E%3Cpath d=%22M137 238h56l14 92h-84z%22/%3E%3C/g%3E%3Cpath d=%22M118 292 236 222%22 stroke=%22%235b3216%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%22142%22 cy=%22282%22 rx=%2230%22 ry=%2219%22 transform=%22rotate%28-30 142 282%29%22 fill=%22%23a8622e%22/%3E%3Ccircle cx=%22146%22 cy=%22280%22 r=%225%22 fill=%22%235b3216%22/%3E%3Cpath d=%22M520 330v-46l-16 22h32l-16-40%22 stroke=%22%231b2f42%22 stroke-width=%2210%22 fill=%22%231b2f42%22/%3E%3C/svg%3E" alt="Gece, dağların önünde bağlama çalan biri" width="600" height="400" draggable="false"></div><div class="yazili__c" id="yazili-m"><p></p></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="İkinci kart" id="yazili-secim"><button type="button" data-deger="kisa" aria-pressed="true">Kısa yazı</button><button type="button" data-deger="uzun" aria-pressed="false">Uzun yazı</button></div><p class="sonuc" id="yazili-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.frame {
+  aspect-ratio: var(--ratio, 16 / 9);
+  overflow: hidden;
+  /* resim olmayan içerik ortada dursun */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.frame &gt; img,
+.frame &gt; video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;div class="frame" style="--ratio: 4 / 3"&gt;
+  &lt;img src="bağlama.jpg" alt="Gece, dağların önünde bağlama çalan biri"&gt;
+&lt;/div&gt;</code></pre>
+<p>Çerçevenin içinde tek bir çocuk olmalı. Asıl konu resmin kenarındaysa kırpma noktasını kaydır: <code>object-position: 20% 50%</code>⁠.</p>
+<p>Dik tutulan telefonda daha uzun bir çerçeve isteyebilirsin. Bu, ekranın <strong>genişliğine</strong> değil <strong>yönüne</strong> bakan bir sorgudur ve burada yerindedir:</p>
+<pre data-kod="CSS"><code>@media (orientation: portrait) {
+  .frame { --ratio: 1 / 1; }
+}</code></pre>
+<p>Resmi arka plan olarak verip <code>background-size: cover</code> da diyebilirsin, ama arka plan resminin alternatif metni olmaz ve bazı yüksek kontrast modlarında silinir. Resim içerikse <code>&lt;img&gt;</code> kullan.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p><code>aspect-ratio</code> gelmeden önce aynı sonuç bir hileyle alınırdı: dikey <code>padding</code> yüzdesi bile öğenin <strong>genişliğine</strong> göre hesaplanır, bu yüzden <code>padding-bottom: 56.25%</code> 16:9'luk bir kutu verir (9 ÷ 16). Eski projelerde bu garip sayıyı görürsen artık ne olduğunu biliyorsun.</p>
+<p><code>&lt;img&gt;</code> öğesine <code>width</code> ve <code>height</code> özniteliklerini yazmayı ihmal etme. Tarayıcı oranı onlardan hesaplar ve resim inmeden yerini ayırır; sayfa yüklenirken zıplamaz.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

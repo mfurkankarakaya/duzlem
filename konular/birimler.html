@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birimler | Düzlem</title>
+<meta name="description" content="px, rem, em, ch ve ex: yazıyla birlikte büyüyen ölçüler.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/birimler.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-birimler.js"></script>
+</head>
+<body data-konu="birimler">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Birimler</h1>
+<p class="giris">Tarayıcının ayarlarında "yazı boyutu" diye bir seçenek var ve onu gerçekten kullanan çok insan var. Aşağıda o ayarı sen değiştir: kartlardan biri kullanıcıyı dinliyor, öteki dinlemiyor.</p>
+<figure class="deney"><div class="deney__sahne "><div class="ayarli" id="ayarli"><div class="ayarli__kart ayarli__px"><strong>px kartı</strong><p>Konser cumartesi saat 20.00'de, giriş ücretsiz.</p></div><div class="ayarli__kart ayarli__rem"><strong>rem kartı</strong><p>Konser cumartesi saat 20.00'de, giriş ücretsiz.</p></div></div></div><div class="deney__alt istif istif-dar"><div class="ayar" id="ayarli-ayar"><label for="ayarli-ayar-g">Kullanıcının yazı boyutu</label><input id="ayarli-ayar-g" type="range" min="12" max="32" step="1" value="16"><output for="ayarli-ayar-g"></output></div><p class="sonuc" id="ayarli-sonuc" aria-live="polite"></p></div><figcaption>Tarayıcı ayarını burada taklit ediyoruz. Üstteki A+ düğmesi ise bütün sitede aynı işi gerçekten yapar.</figcaption></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#piksel">Piksel sandığın şey değil</a></li><li><a href="#esik">Bir piksellik uçurum</a></li><li><a href="#em">rem ve em</a></li><li><a href="#ch">Harften gelen ölçüler</a></li><li><a href="#hangisi">Hangisi, ne zaman?</a></li></ul></nav>
+
+<section class="istif " id="piksel">
+<h2>Piksel sandığın şey değil</h2>
+<p>Ekran piksellerden oluşur, o hâlde ölçüyü pikselle vermek doğal gelir. Oysa CSS'teki <code>1px</code> ekrandaki bir ışık noktası değildir. Keskin bir telefon ekranında 1 CSS pikseli dokuz gerçek noktaya denk gelebilir; kullanıcı yakınlaştırınca bu ilişki yeniden değişir.</p>
+<p><code>px</code> yazmak yanlış değildir ama yanlış bir umudu besler: her ekranda milimetresine aynı görünen bir sayfa. Öyle bir sayfa yok. Bunun yerine <strong>oranları</strong> koruyan ölçüler var.</p>
+<p>Asıl zarar yazıda çıkar. <code>font-size: 16px</code> dersen kullanıcının ayarını yok sayarsın. <code>rem</code> ise onun seçtiği boyutun katıdır: <code>1.5rem</code>⁠, "senin rahat okuduğun boyutun bir buçuk katı" demektir.</p>
+</section>
+
+<section class="yan" id="esik">
+<div class="yan__kenar istif">
+<h2>Bir piksellik uçurum</h2>
+<p>Yazıyı büyük ekranda büyütmek isteyelim. İlk akla gelen bir eşik koymak: 960 pikselden sonra %25 büyüsün. Peki 959 pikselde ne değişti de küçük boyut hâlâ yeterliydi?</p>
+<p>Eşik yerine kesintisiz bir formül yazabilirsin. <code>1rem</code> tabanı garanti eder, <code>0.5vw</code> ise pencerenin genişliğine göre azar azar ekler. Piyano ile kemanın farkı gibi: biri tuştan tuşa atlar, öteki kayar.</p>
+<p>Noktayı 959'dan 960'a taşı.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><svg class="egri" viewBox="0 0 360 200" role="img" aria-label="Pencere genişliğine göre yazı boyutu: eşikli kural basamak gibi sıçrar, akışkan formül düz artar"><path class="egri__eksen" d="M30 10v165h320"/><path id="egri-esik" class="egri__esik"/><path id="egri-akis" class="egri__akis"/><path id="egri-dik" class="egri__eksen" stroke-dasharray="3 3"/><circle id="egri-n1" r="5" class="egri__n1"/><circle id="egri-n2" r="5" class="egri__n2"/><text x="30" y="192">320px</text><text x="350" y="192" text-anchor="end">1600px</text></svg><div class="aa"><span id="aa-esik">Aa</span><span id="aa-akis">Aa</span></div></div><div class="deney__alt istif istif-dar"><div class="ayar" id="esik-ayar"><label for="esik-ayar-g">Pencere genişliği</label><input id="esik-ayar-g" type="range" min="320" max="1600" step="1" value="959"><output for="esik-ayar-g"></output></div><p class="sonuc" id="esik-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="em">
+<div class="yan__kenar istif">
+<h2>rem ve em</h2>
+<p><code>rem</code> köke bakar: sayfanın neresinde olursa olsun aynı değerdir. <code>em</code> ise bulunduğu yerin yazı boyutuna bakar. Biri orkestranın la sesi, öteki yanındaki çalgının sesi.</p>
+<p>Bu yüzden satır içindeki şeyler için <code>em</code> iyidir: başlığın içindeki vurgulu sözcük, sözcüğün yanındaki ikon. Başlığı büyütürsen onlar da peşinden gelir. Blokların ölçüsü ve aralıkları için <code>rem</code> daha öngörülür.</p>
+<p>Başlığı büyüt, iki satırı karşılaştır.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="emrem" id="emrem"><p class="ikincil">Vurgu ve ikon <code>em</code> ile</p><div class="emrem__b emrem__em"><i></i>Bahar <strong>konseri</strong></div><p class="ikincil">Vurgu ve ikon <code>rem</code> ile</p><div class="emrem__b emrem__rem"><i></i>Bahar <strong>konseri</strong></div></div></div><div class="deney__alt istif istif-dar"><div class="ayar" id="em-ayar"><label for="em-ayar-g">Başlık boyutu</label><input id="em-ayar-g" type="range" min="1" max="4" step="0.25" value="1.5"><output for="em-ayar-g"></output></div><p class="sonuc" id="em-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="ch">
+<div class="yan__kenar istif">
+<h2>Harften gelen ölçüler</h2>
+<p><code>1ch</code>⁠, yazı tipindeki <strong>0</strong> rakamının genişliğidir. <code>1ex</code>⁠, küçük <strong>x</strong> harfinin boyudur. İkisi de yazı tipine bağlıdır, tipi değiştirince değerleri de değişir.</p>
+<p><code>ch</code> en çok satır uzunluğunda işe yarar. "Satır 60 karakteri geçmesin" cümlesini neredeyse olduğu gibi yazabilirsin: <code>max-inline-size: 60ch</code>⁠. Bunu Aksiyomlar konusunda bütün sayfaya yayacağız.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="harf" id="harf"><div><span class="harf__k harf__ch"><b>0</b></span><p><code>1ch</code> <output id="harf-ch"></output></p></div><div><span class="harf__k harf__ex"><b>x</b></span><p><code>1ex</code> <output id="harf-ex"></output></p></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Yazı tipi ailesi" id="harf-secim"><button type="button" data-deger="sans-serif" aria-pressed="true">Tırnaksız</button><button type="button" data-deger="serif" aria-pressed="false">Tırnaklı</button><button type="button" data-deger="monospace" aria-pressed="false">Sabit genişlikli</button></div><div class="ayar" id="harf-ayar"><label for="harf-ayar-g">Yazı boyutu</label><input id="harf-ayar-g" type="range" min="48" max="140" step="1" value="110"><output for="harf-ayar-g"></output></div><p class="sonuc" id="harf-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="hangisi">
+<h2>Hangisi, ne zaman?</h2>
+<div class="tablo-kap" tabindex="0" role="region" aria-label="Birim seçimi"><table><thead><tr><th scope="col">Ölçtüğün şey</th><th scope="col">Birim</th><th scope="col">Neden</th></tr></thead><tbody><tr><td>Yazı boyutu, boşluk, kutu ölçüsü</td><td><code>rem</code></td><td>Kullanıcının ayarıyla birlikte büyür</td></tr><tr><td>Satır içi ikon, vurgu, rozet</td><td><code>em</code></td><td>Yanındaki yazıyı izler</td></tr><tr><td>Satır uzunluğu</td><td><code>ch</code></td><td>Soru zaten "kaç karakter?"</td></tr><tr><td>İnce kenarlık</td><td><code>px</code></td><td>Büyümesi gerekmez, ince kalması istenir</td></tr><tr><td>Pencereye göre akan ek</td><td><code>vw</code> ile <code>rem</code> birlikte</td><td>Yalnız <code>vw</code> kullanıcı ayarını yok sayar</td></tr></tbody></table></div>
+<pre data-kod="CSS"><code>/* Taban kullanıcının ayarı, üstüne pencereyle artan küçük bir pay */
+:root {
+  <mark>font-size: calc(100% + 0.2vw);</mark>
+}
+
+h2 { font-size: 2rem; }
+
+/* h2 değişirse bu da onunla değişir */
+h2 strong { font-size: 1.125em; }</code></pre>
+<p>Tasarım programındaki 39 pikseli <code>2.4375rem</code> diye çevirmekle uğraşma. Tarayıcı kesirli değerleri zaten düzgünce yuvarlar. <code>2.5rem</code> hem okunur hem yeterlidir.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Kitaptan sonra birkaç birim daha yerleşti. <code>lh</code> bulunduğun yerin, <code>rlh</code> kökün satır yüksekliğidir; dikey ritim için birebir. <code>cap</code> büyük harf boyunu verir, Icon konusunda göreceksin.</p>
+<p>Akan ölçülere üst sınır koymak için <code>clamp(1rem, 0.9rem + 0.5vw, 1.5rem)</code> yazılır: en az, ideal, en çok. Bu sitenin yazı boyutu da kitaptaki formülün sakin bir sürümüyle, <code>100% + 0.2vw</code> ile büyüyor.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+.basamak { display: flex; align-items: flex-end; gap: 0.35rem; min-block-size: 9rem; }
+.basamak button { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.4rem; min-inline-size: 44px; min-block-size: 5rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.basamak i { background-color: var(--kutu); outline: 1px solid transparent; }
+.basamak span { font-family: var(--kod); font-size: 0.9rem; line-height: 1.2; }
+.basamak button[data-caliyor] i, .dizi__c[data-caliyor] { background-color: var(--metin); }
+
+.dizi { display: grid; gap: 0.35rem; }
+.dizi__s { display: flex; align-items: center; gap: 0.75rem; }
+.dizi__c { display: flex; align-items: center; block-size: 2rem; padding-inline: 0.5rem; background-color: var(--kutu); color: var(--koyu); font-weight: 700; white-space: nowrap; min-inline-size: 3.6rem; }
+.dizi__s span { font-family: var(--kod); font-size: 0.9rem; white-space: nowrap; }
+
+.yazi { --r: 1.5; --a1: calc(1rem * var(--r)); --a2: calc(var(--a1) * var(--r)); --k1: calc(1rem / var(--r)); padding: var(--a1); background-color: var(--yuzey); overflow-wrap: break-word; }
+.yazi > * { margin: 0; line-height: 1.25; }
+.yazi h3 { font-size: min(var(--a2), 13vw); }
+.yazi h4 { font-size: var(--a1); font-weight: 600; margin-block-start: var(--k1); }
+.yazi p { margin-block-start: var(--a1); line-height: 1.5; }
+.yazi small { display: block; font-size: max(0.7rem, var(--k1)); margin-block-start: var(--a1); color: var(--metin-ikincil); }

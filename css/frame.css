@@ -1,0 +1,17 @@
+.kadraj { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); align-items: start; }
+.kadraj p { margin: 0 0 0.5rem; }
+.kadraj img, .uydur img, .yazili img { display: block; }
+.kadraj__tam { position: relative; overflow: hidden; max-inline-size: 36rem; }
+.kadraj__tam img { inline-size: 100%; block-size: auto; user-select: none; -webkit-user-select: none; }
+.kadraj__p { position: absolute; border: 4px solid var(--metin); box-shadow: 0 0 0 100rem rgba(240, 147, 125, 0.62); cursor: move; touch-action: none; }
+.kadraj__c { aspect-ratio: var(--oran-c, 16 / 9); overflow: hidden; max-block-size: 22rem; margin-inline: auto; }
+.kadraj__c img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+.uydur { aspect-ratio: 1 / 1; inline-size: 100%; max-inline-size: 18rem; margin-inline: auto; background-color: var(--bosluk); }
+.uydur img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+.yazili { max-inline-size: 32rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); }
+.yazili__c { aspect-ratio: 4 / 3; overflow: hidden; display: flex; justify-content: center; align-items: center; background-color: var(--kutu); color: var(--koyu); }
+.yazili__c img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.yazili__c p { margin: 0; padding-inline: 0.75rem; font-weight: 700; font-size: 1.15rem; text-align: center; }
+.yazili__c[data-tasti] { background-color: var(--tasma); }

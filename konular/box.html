@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box | Düzlem</title>
+<meta name="description" content="İçeriği kenardan uzak tutan ve sınırını gösteren yerleşim.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/box.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-box.js"></script>
+</head>
+<body data-konu="box">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Box <span class="karsilik">kutu</span></h1>
+<p class="giris">Her öğe zaten bir kutu. O hâlde neden "Box" diye ayrı bir yerleşim var? Çünkü bir kutunun hangi işleri kendisinin, hangilerini komşularının yapması gerektiği sık karışır. En sık karışanı kenarlıkla başlayalım.</p>
+<figure class="deney"><div class="deney__sahne "><ul class="cizgili" id="cizgili"><li>Sofyan</li><li>Düyek</li><li>Aksak</li><li>Curcuna</li></ul></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Kenarlık kuralı" id="cizgili-secim"><button type="button" data-deger="her" aria-pressed="true">Her maddeye dört kenar</button><button type="button" data-deger="alt" aria-pressed="false">Her maddeye alt kenar</button><button type="button" data-deger="ara" aria-pressed="false">Yalnız maddelerin arasına</button></div><pre class="canli-kod" tabindex="0"><code id="cizgili-kod"></code></pre><p class="sonuc" id="cizgili-sonuc" aria-live="polite"></p></div></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#icedonuk">İçe dönük, dışa dönük</a></li><li><a href="#ters">Rengi tek yerden çevirmek</a></li><li><a href="#kontrast">Zemin silinirse</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Kutunun kendi işleri</h2>
+<p>Kutunun işi, içine bakan her şeydir. Yazı tipi ve satır yüksekliği yukarıdan miras gelir, tek tek kutulara yazılmaz. Genişliği, içinde durduğu yerleşim belirler. Yüksekliği içeriğinden gelir. Komşuyla arasındaki boşluk ise Stack'in ya da Grid'in işidir.</p>
+<p>Geriye üç şey kalır: <strong>iç boşluk, sınır ve zemin.</strong> Box tam olarak budur.</p>
+<p>Bir nota zarfı düşün. Zarfın notaya göre ne kadar geniş olacağı zarfın işi, zarflığın hangi gözüne konacağı değil.</p>
+</section>
+
+<section class="yan" id="icedonuk">
+<div class="yan__kenar istif">
+<h2>İçe dönük, dışa dönük</h2>
+<p><code>padding</code> içe bakar, <code>margin</code> dışa. Bir öğede yalnız alta <code>padding</code> vermek istiyorsan dur ve sor: gerçekten içeriği mi uzaklaştırıyorum, yoksa bir sonraki öğeyi mi? Çoğunlukla cevap ikincisidir ve o iş Box'a ait değildir.</p>
+<p>Bu yüzden Box'ın iç boşluğu dört yanda eşittir ya da hiç yoktur. "Hiç" de işe yarar: başlık şeridi kenara yapışan bir kart, içi boşluksuz bir Box ile onun içindeki iki Box'tan çıkar.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="serit-kart" id="serit"><div class="serit-kart__b">Duyuru</div><div class="serit-kart__g">Cuma günkü prova spor salonunda yapılacak.</div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Dış kutunun iç boşluğu" id="serit-secim"><button type="button" data-deger="1.5" aria-pressed="true">Dış kutu <code>1.5rem</code></button><button type="button" data-deger="0" aria-pressed="false">Dış kutu <code>0</code></button></div><p class="sonuc" id="serit-sonuc" aria-live="polite"></p></div><figcaption>Sarı alan dış kutunun iç boşluğu.</figcaption></figure></div>
+</section>
+
+<section class="yan" id="ters">
+<div class="yan__kenar istif">
+<h2>Rengi tek yerden çevirmek</h2>
+<p>Açık zeminde koyu yazı kullanan bir kutuyu koyuya çevireceksin. Zemini ve <code>color</code> değerini değiştirdin ama içindeki başlık hâlâ koyu, çünkü başlığın kendi rengi var.</p>
+<p><code>.box * { color: inherit }</code> içerideki herkese "kendi rengini bırak, kutununkini al" der. Artık iki rengi tek yerde, kutunun üstünde değiştirirsin.</p>
+<p><code>filter: invert(100%)</code> kestirme bir yoldur: gri tonlarında kusursuz çalışır, renkli öğe varsa onu da tersine çevirir.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="ters" id="ters-k" data-kontrast-muaf><h4>Kayıtlar açıldı</h4><p>Koro seçmeleri pazartesi başlıyor. <a href="#ters">Ayrıntılar</a></p><i></i></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Tema" id="ters-secim"><button type="button" data-deger="acik" aria-pressed="true">Açık</button><button type="button" data-deger="koyu" aria-pressed="false">Koyu, miras yok</button><button type="button" data-deger="miras" aria-pressed="false">Koyu, <code>inherit</code> var</button><button type="button" data-deger="filtre" aria-pressed="false"><code>filter: invert</code></button></div><p class="sonuc" id="ters-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="kontrast">
+<div class="yan__kenar istif">
+<h2>Zemin silinirse</h2>
+<p>Bazı kullanıcılar daha rahat okumak için işletim sisteminin yüksek kontrast modunu açar. Bu modda zemin renklerini sistem belirler ve senin kutun, zeminiyle birlikte kaybolabilir.</p>
+<p>Çözüm, görünmeyen bir çizgi: <code>outline: 1px solid transparent</code>⁠. Sıradan modda kimse görmez ve yerleşimi etkilemez, çünkü <code>outline</code> yer kaplamaz. Yüksek kontrast modu saydam çizgilere de renk verdiği için kutu yeniden belirir.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="yk" id="yk"><div class="yk__k">Yalnız zemin</div><div class="yk__k yk__o">Zemin ve saydam <code>outline</code></div><div class="yk__k yk__b">Zemin ve <code>border</code></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Mod" id="yk-secim"><button type="button" data-deger="" aria-pressed="true">Sıradan</button><button type="button" data-deger="acik" aria-pressed="false">Yüksek kontrast</button></div><p class="sonuc" id="yk-sonuc" aria-live="polite"></p></div><figcaption>Yüksek kontrast modunu burada taklit ediyoruz.</figcaption></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.box {
+  padding: var(--pad, 1.5rem);
+  border: 1px solid;
+  /* yüksek kontrast modunda zemin silinse de kutu görünsün */
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+
+/* renk tek yerden, kutunun kendisinden değişsin */
+.box * {
+  color: inherit;
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;div class="box" style="--pad: 0"&gt;
+  &lt;div class="box"&gt;Başlık&lt;/div&gt;
+  &lt;div class="box"&gt;Gövde&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>Box tek başına bir not, bir uyarı, bir diyalog zemini olur. Bir Grid'in gözlerine konunca kart olur. İçine çoğunlukla bir Stack gelir.</p>
+<p><code>--pad</code> da miras kalır: dıştaki kutuya <code>0</code> verince içtekiler de <code>0</code> alır. İçtekilerin değerini ayrıca yaz ya da ayrı bir sınıf kullan.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Kitabın hazır Box kodunda (s. 96) saydam çizgi <code>outline: var(--border-thin) transparent</code> diye yazılmış; <code>solid</code> eksik. Çizgi stili verilmeyince varsayılanı <code>none</code> olur ve yüksek kontrast modunda hiçbir şey çizilmez. Yukarıdaki kodda düzeltildi.</p>
+<p>Bu mod için artık bir ortam sorgusu da var: <code>@media (forced-colors: active)</code>⁠. Yine de saydam çizgi daha dayanıklıdır, çünkü ayrıca bir şey hatırlamanı gerektirmez.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

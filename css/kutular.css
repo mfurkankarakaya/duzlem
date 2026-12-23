@@ -1,0 +1,76 @@
+/* Röntgen */
+.rontgen { max-inline-size: 34rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; padding: 1rem; background-color: var(--yuzey); }
+.rontgen__resim { inline-size: 6rem; block-size: 6rem; border-radius: 50%; background-color: var(--kutu); background-image: radial-gradient(circle at 50% 38%, var(--koyu) 0 22%, transparent 23%), radial-gradient(ellipse at 50% 100%, var(--koyu) 0 38%, transparent 39%); }
+.rontgen__metin { flex: 1 1 13rem; min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.rontgen p { margin: 0; }
+.rontgen__dugme { padding: 0.5rem 1.25rem; border-radius: 2rem; background-color: var(--metin); color: var(--koyu); }
+.rontgen[data-acik] [data-ad] { outline: 2px solid var(--kutu); position: relative; }
+.rontgen[data-acik] .rontgen__metin { outline-style: dashed; outline-offset: 5px; }
+/* outline köşe yuvarlağını izler; asıl kutuyu göstermek için köşeli bir katman gerekir */
+.rontgen[data-acik] .rontgen__resim,
+.rontgen[data-acik] .rontgen__dugme { outline: none; }
+.rontgen[data-acik] .rontgen__resim::after,
+.rontgen[data-acik] .rontgen__dugme::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--kutu); }
+
+/* İki ölçme biçimi */
+.olcu { position: relative; --p: 20px; --b: 4px; }
+.olcu::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 160px; border-inline-start: 2px dashed var(--metin); }
+.olcu__ad { margin: 0 0 0.4rem; }
+.olcu__kutu {
+  inline-size: 160px;
+  padding: var(--p);
+  border: var(--b) solid var(--cizgi-guclu);
+  color: var(--koyu);
+  font-weight: 700;
+  text-align: center;
+  background-image: linear-gradient(var(--kutu), var(--kutu)), linear-gradient(var(--bosluk), var(--bosluk));
+  background-clip: content-box, padding-box;
+  background-origin: content-box, padding-box;
+}
+.olcu__content { box-sizing: content-box; margin-block-end: 1.25rem; }
+.olcu__border { box-sizing: border-box; }
+
+/* %100 tuzağı */
+.tuzak-sahne { padding-inline-end: 3.5rem; overflow: hidden; }
+.tuzak { border: 2px solid var(--metin-ikincil); padding: 1rem; }
+.tuzak__alan { box-sizing: content-box; inline-size: 100%; padding: 1rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; text-align: end; }
+.tuzak__alan span { font-weight: 700; }
+.tuzak[data-onarim="bozuk"] .tuzak__alan { background-color: var(--tasma); }
+.tuzak[data-onarim="gizle"] { overflow: hidden; }
+.tuzak[data-onarim="border"] .tuzak__alan { box-sizing: border-box; }
+.tuzak[data-onarim="auto"] .tuzak__alan { inline-size: auto; }
+
+/* display */
+.dizgi { margin: 0; }
+.dizgi span { inline-size: 14rem; padding: 0.75rem 1rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; }
+
+/* Biçimlendirme bağlamı */
+.baglam { gap: 0.5rem; background-color: var(--bosluk); }
+.baglam > div { padding: 0.75rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; border-block-end: 1px solid var(--koyu); }
+.baglam[data-tur="flex"] { display: flex; flex-wrap: wrap; }
+.baglam[data-tur="grid"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); }
+
+/* Yazı yönü */
+.yon { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+.pusula { flex: 1 1 17rem; display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem; align-items: center; justify-items: center; font-family: var(--kod); font-size: 0.85rem; line-height: 1.2; text-align: center; }
+.pusula [data-kenar="ust"], .pusula [data-kenar="alt"] { grid-column: 1 / -1; }
+.pusula span[data-eksen="inline"] { font-weight: 700; }
+.pusula span[data-eksen="block"] { color: var(--metin-ikincil); }
+.pusula [data-kenar="sol"], .pusula [data-kenar="sag"] { max-inline-size: 5.2rem; }
+.pusula__orta { inline-size: 100%; max-inline-size: 9rem; block-size: 7rem; overflow: hidden; padding: 0.6rem; background-color: var(--yuzey); border: 1px solid var(--cizgi-guclu); font-family: var(--yazi); text-align: start; }
+.yon__ornekler { flex: 1 1 22rem; min-inline-size: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); gap: 1rem; }
+.yon__satir { block-size: 9rem; display: flex; align-items: flex-start; }
+.rozet { display: inline-flex; align-items: center; padding: 0.6rem; background-color: var(--yuzey); border: 1px solid var(--cizgi-guclu); font-size: 1.25rem; }
+.rozet i { inline-size: 1.75rem; block-size: 1.75rem; flex: none; background-color: var(--kutu); }
+#rozet-f i { margin-right: 1.25rem; } /* bilerek fiziksel: dersin konusu bu */
+#rozet-m i { margin-inline-end: 1.25rem; }
+
+/* Emir ve öneri */
+.oneri { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; padding-block-end: 4rem; }
+.oneri__kutu { min-inline-size: 0; padding: 0.75rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; }
+.oneri__kutu p { margin: 0; }
+.oneri__kutu strong { display: block; }
+#oneri-emir { block-size: 7rem; }
+#oneri-oneri { min-block-size: 7rem; }
+#oneri-emir[data-tasti] { box-shadow: inset 0 0 0 3px var(--tasma); }
+#oneri-emir[data-tasti] p { background-color: var(--tasma); }

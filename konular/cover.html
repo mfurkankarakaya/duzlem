@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover | Düzlem</title>
+<meta name="description" content="Asıl öğeyi dikeyde ortada tutan, başlık ve altlığa yer açan yerleşim.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/cover.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-cover.js"></script>
+</head>
+<body data-konu="cover">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Cover <span class="karsilik">kapak</span></h1>
+<p class="giris">Bir şeyi dikeyde ortalamanın onlarca yolu var. Çoğu, içerik kısa kaldığı sürece çalışır. İki kapağa da aynı metni koyuyoruz. Metni uzat, hangisi dayanıyor?</p>
+<figure class="deney"><div class="deney__sahne "><div class="dayan" id="dayan"><div><p class="dayan__ad"><code>translateY(-50%)</code></p><div class="dayan__k dayan__a"><div></div></div></div><div><p class="dayan__ad"><code>min-block-size</code> ve flex</p><div class="dayan__k dayan__b"><div></div></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Metnin uzunluğu" id="dayan-secim"><button type="button" data-deger="0" aria-pressed="true">Kısa</button><button type="button" data-deger="1" aria-pressed="false">Orta</button><button type="button" data-deger="2" aria-pressed="false">Uzun</button></div><p class="sonuc" id="dayan-sonuc" aria-live="polite"></p></div></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#yaylar">İki yay</a></li><li><a href="#kompoze">Bütün bir açılış</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Ortalamak kolay, taşmamak zor</h2>
+<p>Soldaki yöntem öğeyi yarı yola iter, sonra kendi boyunun yarısı kadar geri çeker. Zekice, ama kabın boyu sabit. İçerik uzadığında hem üstten hem alttan taşar.</p>
+<p>Sağdaki kapak boyunu dayatmaz, önerir: <code>min-block-size</code>⁠. İçerik sığıyorsa kapak o boyda kalır, sığmıyorsa birlikte uzar. İç boşluk da içeriğin kenara değmesini engeller.</p>
+</section>
+
+<section class="yan" id="yaylar">
+<div class="yan__kenar istif">
+<h2>İki yay</h2>
+<p>Kapakta çoğu zaman tek öğe olmaz. Yukarıda bir logo, aşağıda "devamı" yazısı olabilir; bazen biri, bazen ikisi, bazen hiçbiri. Her durum için ayrı CSS yazmak istemiyoruz.</p>
+<p>Asıl öğeye <code>margin-block: auto</code> veriyoruz. Her <code>auto</code> bir yay gibi önündekine dayanıp iter: başlık varsa başlığa, yoksa kabın kenarına. İki yay eşit güçte olduğundan öğe <strong>kalan yerin</strong> ortasında durur.</p>
+<p>Başlığı ve altlığı aç kapa, boyu değiştir.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="izli" id="yay"><div class="yay" id="yay-k"></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Öğeler" id="yay-ac"><button type="button" data-deger="ust" aria-pressed="true">Başlık</button><button type="button" data-deger="alt" aria-pressed="false">Altlık</button></div><div class="ayar" id="yay-ayar"><label for="yay-ayar-g">min-block-size</label><input id="yay-ayar-g" type="range" min="10" max="30" step="1" value="20"><output for="yay-ayar-g"></output></div><p class="sonuc" id="yay-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif ">
+<h2>Baştaki ve sondaki</h2>
+<p><code>auto</code> boşluklar yer kalmayınca sıfıra iner. İçerik uzayınca başlıkla asıl öğe yapışmasın diye bütün çocuklara küçük bir dikey boşluk veririz. O zaman da en üstteki ve en alttaki öğenin dış tarafında gereksiz bir pay kalır; onu geri alırız.</p>
+<p>Ama geri alırken bir istisna gerekir: ya en baştaki öğe asıl öğenin kendisiyse? Onun üst boşluğunu sıfırlarsak yayın biri kopar ve öğe yukarı kaçar. <code>:first-child:not(.cover-main)</code> bu yüzden var: "ilk çocuk, ama asıl öğe değilse."</p>
+</section>
+
+<section class="yan" id="kompoze">
+<div class="yan__kenar istif">
+<h2>Bütün bir açılış</h2>
+<p>Cover yalnızca dikey işi yapar. Yatay ortalamayı Center'a, üst satırı Cluster'a bırakır. Üçü birleşince bir sayfanın açılış bölümü çıkar.</p>
+<p>Kabı daralt: hiçbir parça ötekinden haberdar değil, yine de bütün dağılmıyor.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="kompoze-kap" data-genislik="560" data-en-az="190"><div class="acilis-k"><div class="acilis-k__ust"><strong>Ezgi Korosu</strong><span>Konserler</span><span>Katıl</span></div><div class="acilis-k__orta"><b>Sesini duyur</b><p>Her çarşamba, müzik sınıfında.</p></div><div class="acilis-k__alt">Aşağıda: bahar programı</div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Orta öğe" id="kompoze-secim"><button type="button" data-deger="center" aria-pressed="true">Center içinde</button><button type="button" data-deger="yalin" aria-pressed="false">Yalın</button></div><p class="sonuc" id="kompoze-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.cover {
+  display: flex;
+  flex-direction: column;
+  min-block-size: var(--min-height, 100vh);
+  padding: var(--cover-space, 1.5rem);
+}
+
+.cover &gt; * {
+  margin-block: var(--cover-space, 1.5rem);
+}
+
+/* baştaki ve sondaki, asıl öğe değilse kenara dayanır */
+.cover &gt; :first-child:not(.cover-main) {
+  margin-block-start: 0;
+}
+
+.cover &gt; :last-child:not(.cover-main) {
+  margin-block-end: 0;
+}
+
+/* asıl öğeyi iki yandan iten yaylar */
+.cover &gt; .cover-main {
+  margin-block: auto;
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;section class="cover"&gt;
+  &lt;header&gt;Logo ve menü&lt;/header&gt;
+  &lt;div class="cover-main center"&gt;
+    &lt;h1&gt;Sesini duyur&lt;/h1&gt;
+  &lt;/div&gt;
+  &lt;p&gt;Aşağıda: bahar programı&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+<p>Birden çok kapağı alt alta koyarsan yalnız ilkinde <code>&lt;h1&gt;</code> kullan. Ötekiler <code>&lt;h2&gt;</code> ile başlasın ki belgenin tek bir ana başlığı olsun.</p>
+<p>Kapak ekrana girince bir canlandırma başlatmak istersen <code>IntersectionObserver</code> bunu kaydırmayı dinlemeden haber verir:</p>
+<pre data-kod="JavaScript"><code>const goz = new IntersectionObserver((kayitlar) =&gt; {
+  kayitlar.forEach((k) =&gt; k.target.toggleAttribute('data-gorunur', k.isIntersecting));
+});
+document.querySelectorAll('.cover').forEach((c) =&gt; goz.observe(c));</code></pre>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Telefonlarda <code>100vh</code> göründüğünden uzundur: adres çubuğu açıkken kapağın altı ekranın dışında kalır. Bunun için yeni birimler geldi. <code>100svh</code> çubuk açıkken görünen en küçük boyu verir. Eskilere yedek bırakarak yaz:</p>
+<pre data-kod="CSS"><code>.cover {
+  min-block-size: 100vh;
+  min-block-size: 100svh; /* tanımayan bu satırı atlar */
+}</code></pre>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

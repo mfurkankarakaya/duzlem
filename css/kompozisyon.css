@@ -1,0 +1,24 @@
+.sokum { max-inline-size: 32rem; }
+.sokum .box { --pad: 1.25rem; background-color: var(--yuzey); border-color: var(--cizgi-guclu); }
+.sokum .stack { --space: 1rem; }
+.sokum .cluster { --gap: 0.5rem; }
+:where(.sokum, #uretim-ic) p { margin-block: 0; } /* sıfır özgüllük: Stack bunu yenebilsin */
+.uclar { justify-content: space-between; }
+.saga { justify-content: flex-end; }
+.sokum [data-rol] { outline: 3px solid transparent; outline-offset: 0; }
+.sokum .box[data-rol] { outline-offset: 0; }
+.sokum [data-secili] { outline-color: var(--kutu); background-color: rgba(142, 197, 214, 0.18); }
+
+.yaris p { margin: 0 0 0.35rem; }
+.yaris__cubuk { margin-block-end: 1rem; background-color: var(--yuzey); }
+.yaris__cubuk i { display: flex; align-items: center; block-size: 2.5rem; min-inline-size: 5.5rem; padding-inline: 0.75rem; background-color: var(--kutu); color: var(--koyu); font-style: normal; font-weight: 700; white-space: nowrap; }
+
+#uretim-ic .box { --pad: 1rem; background-color: var(--yuzey); border-color: var(--cizgi-guclu); }
+/* Değer kuralın içinde: içteki istifin ayarı dıştakinin aralığına karışmaz */
+#uretim-ic .stack > * + * { margin-block-start: 1rem; }
+#uretim-ic .stack .stack > * + *, #uretim-ic .sidebar .stack > * + * { margin-block-start: 0.35rem; }
+#uretim-ic .cluster { --gap: 0.5rem; }
+#uretim-ic .cover { --min-height: 15rem; --cover-space: 0.75rem; background-color: var(--yuzey); }
+#uretim-ic .sidebar { --side: 6.5rem; --gap: 0.75rem; --content-min: 60%; }
+#uretim-ic .alan { block-size: 2.5rem; background-color: var(--cukur); border: 1px solid var(--cizgi-guclu); }
+#uretim-ic .baslik { font-size: 1.5rem; font-weight: 700; line-height: 1.2; text-align: center; }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switcher | Düzlem</title>
+<meta name="description" content="Eşiğin altında alt alta, üstünde yan yana: arası yok.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/switcher.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-switcher.js"></script>
+</head>
+<body data-konu="switcher">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Switcher <span class="karsilik">makas</span></h1>
+<p class="giris">Tren yolundaki makasın iki konumu vardır, ortası yoktur. Switcher da öyle: öğeler ya hepsi yan yana durur ya hepsi alt alta. Makası çeviren tek bir çarpma işlemi. Kabı daralt, sayının işaret değiştirdiği ana bak.</p>
+<figure class="deney"><div class="deney__sahne "><div data-kap id="makas-kap" data-genislik="440" data-en-az="160"><div class="makas" id="makas"><div>1</div><div>2</div><div>3</div></div></div></div><div class="deney__alt istif istif-dar"><div class="ayar" id="makas-esik"><label for="makas-esik-g">Eşik</label><input id="makas-esik-g" type="range" min="180" max="560" step="10" value="320"><output for="makas-esik-g"></output></div><p class="formul" id="makas-formul"></p><p class="sonuc" id="makas-sonuc" aria-live="polite"></p></div></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#ara">Arada kalan kart</a></li><li><a href="#adet">Kalabalık olunca</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>999'un işi ne?</h2>
+<p><code>flex-basis</code> bir öneridir: "ideal genişliğim bu". Ona ya <strong>imkânsız büyük</strong> ya da <strong>sıfır</strong> bir öneri verebilsek işimiz çözülür. Dev bir öneri alan öğe bütün satırı ister ve yanına kimseyi almaz. Sıfır öneri alanlar ise yeri eşit paylaşır.</p>
+<p><code>eşik − %100</code> farkı bize işareti verir. Kap eşikten darsa artı, genişse eksi. Ama bu fark küçük olabilir, örneğin 2 piksel. 999 ile çarpınca 2 piksel 1998 piksele çıkar: kararsızlık kalmaz.</p>
+<p>Eksi genişlik olmaz, tarayıcı onu sıfıra çeker. <code>flex-grow: 1</code> da kalan yeri eşit böler.</p>
+</section>
+
+<section class="yan" id="ara">
+<div class="yan__kenar istif">
+<h2>Arada kalan kart</h2>
+<p>Sıradan sarma ile üç kart, ara genişliklerde "ikisi üstte, biri altta" durumuna düşer. Alttaki tek kart bütün satıra yayılır ve ötekilerden iki kat geniş görünür.</p>
+<p>Okuyan kişi bunu tesadüf sanmaz: o kart önemliymiş, öne çıkarılmış gibi görünür. Fiyat listesi, ses grupları, adım adım anlatım gibi eşit ağırlıktaki şeylerde bu yanlış bir mesajdır.</p>
+<p>Aynı kapta iki yöntemi karşılaştır.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="ara-kap" data-genislik="380" data-en-az="170"><div class="ara"><p>Sıradan sarma: <code>flex: 1 1 8rem</code></p><div class="ara__s" id="ara-s"><div>Soprano</div><div>Alto</div><div>Tenor</div></div><p>Switcher</p><div class="ara__m" id="ara-m"><div>Soprano</div><div>Alto</div><div>Tenor</div></div></div></div></div><div class="deney__alt istif istif-dar"><p class="sonuc" id="ara-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="adet">
+<div class="yan__kenar istif">
+<h2>Kalabalık olunca</h2>
+<p>Kap geniş olsa bile yedi öğe yan yana sıkışır. Eşiğe ikinci bir koşul ekleyelim: <strong>dörtten çoksa</strong> hep alt alta.</p>
+<p>CSS çocukları sayamaz ama sondan sıralayabilir. <code>:nth-last-child(n + 5)</code>⁠, "sondan beşinci ya da daha önde olan" demektir. Beş öğe yoksa böyle biri de yoktur ve kural hiç çalışmaz. <code>~ *</code> ise "ve onun ardından gelen bütün kardeşler" diye geri kalanı da katar.</p>
+<p>Öğe ekle, seçicinin kimi yakaladığını gör.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="adet" id="adet-k"></div></div><div class="deney__alt istif istif-dar"><div class="secim"><button class="dugme" type="button" id="adet-ekle">Öğe ekle</button><button class="dugme" type="button" id="adet-cikar">Öğe çıkar</button></div><div class="secim" role="group" aria-label="Kurallar" id="adet-ac"><button type="button" data-deger="sorgu" aria-pressed="true">Sayı sınırı</button><button type="button" data-deger="genis" aria-pressed="false">2. öğeye <code>flex-grow: 2</code></button></div><p class="sonuc" id="adet-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, 1.5rem);
+}
+
+.switcher &gt; * {
+  flex-grow: 1;
+  /* kap eşikten darsa dev bir artı, genişse 0 */
+  flex-basis: calc((var(--threshold, 30rem) - 100%) * 999);
+}
+
+/* dörtten çok öğe varsa hep alt alta */
+.switcher &gt; :nth-last-child(n + 5),
+.switcher &gt; :nth-last-child(n + 5) ~ * {
+  flex-basis: 100%;
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;ul class="switcher" role="list" style="--threshold: 24rem"&gt;
+  &lt;li&gt;Soprano&lt;/li&gt;
+  &lt;li&gt;Alto&lt;/li&gt;
+  &lt;li&gt;Tenor&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<p>Eşit paylaşım, içeriklerden biri payına sığmayınca bozulur. İçeride sabit genişlik kullanma; gerekirse içerdeki öğelere <code>max-inline-size: 100%</code> ver.</p>
+<p>Az sayıda ve eşit ağırlıkta öğe için Switcher, çok sayıda kart için Grid kullan.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Kitap eksi <code>flex-basis</code> değerinin "geçersiz sayılıp atıldığını", birkaç cümle sonra da "sıfıra düzeltildiğini" söyler. Doğrusu ikincisi: <code>calc()</code> sonucu izin verilen aralığın dışına çıkarsa kural atılmaz, en yakın geçerli değere çekilir. Elle <code>flex-basis: -5px</code> yazsaydın gerçekten atılırdı.</p>
+<p>Sayıya göre stil vermenin bugün daha okunur bir yolu var: <code>.switcher:has(&gt; :nth-child(5)) &gt; * { flex-basis: 100% }</code>⁠, yani "beşinci çocuğu varsa". <code>:has()</code> eski tahtalarda çalışmadığından biz sondan sayan sürümde kaldık.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

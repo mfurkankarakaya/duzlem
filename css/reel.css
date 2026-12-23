@@ -1,0 +1,36 @@
+.sira { display: flex; gap: 0.6rem; }
+.sira__ad { flex: none; display: grid; grid-template-rows: 1.6rem repeat(3, 44px); gap: 4px; align-items: center; font-weight: 700; }
+.sira__ad span:nth-child(1) { grid-row: 2; }
+.sira__ad span:nth-child(2) { grid-row: 3; }
+.sira__ad span:nth-child(3) { grid-row: 4; }
+.sira__serit, .bitti, .isaret { display: flex; overflow-x: auto; scrollbar-color: var(--bosluk) var(--yuzey); }
+.sira__serit { flex: 1; min-inline-size: 0; gap: 10px; padding-block-end: 0.75rem; }
+.sira__serit::-webkit-scrollbar, .bitti::-webkit-scrollbar, .isaret::-webkit-scrollbar { block-size: 14px; }
+.sira__serit::-webkit-scrollbar-track, .bitti::-webkit-scrollbar-track, .isaret::-webkit-scrollbar-track { background-color: var(--yuzey); }
+.sira__serit::-webkit-scrollbar-thumb, .bitti::-webkit-scrollbar-thumb, .isaret::-webkit-scrollbar-thumb { background-color: var(--bosluk); }
+.olcu-k { flex: none; display: grid; grid-template-columns: repeat(8, 44px); grid-template-rows: 1.6rem repeat(3, 44px); gap: 4px; }
+.olcu-k span { grid-column: 1 / -1; font-weight: 600; }
+.olcu-k button { padding: 0; border: 1px solid var(--cizgi-guclu); background-color: var(--yuzey); cursor: pointer; touch-action: manipulation; }
+.olcu-k button:nth-of-type(8n + 1), .olcu-k button:nth-of-type(8n + 5) { background-color: var(--cizgi); }
+.olcu-k button[aria-pressed="true"] { background-color: var(--kutu); border-color: var(--kutu); }
+.olcu-k button[data-simdi] { box-shadow: inset 0 0 0 4px var(--metin); }
+
+.bitti { background-color: var(--yuzey); padding-block: 0.75rem; }
+.bitti > * { flex: 0 0 var(--g, 25%); padding-inline: 4px; }
+.bitti span { display: block; padding: 1.5rem 0.25rem; background-color: var(--kutu); color: var(--koyu); font-weight: 700; text-align: center; }
+
+.isaret { gap: 0.6rem; padding: 0.75rem; background-color: var(--yuzey); }
+.isaret > * { flex: none; }
+.isaret[data-tur="golge"], .isaret[data-tur="yok"] { scrollbar-width: none; }
+.isaret[data-tur="golge"]::-webkit-scrollbar, .isaret[data-tur="yok"]::-webkit-scrollbar { display: none; }
+.isaret[data-tur="golge"] {
+  background-image:
+    linear-gradient(to right, var(--yuzey) 30%, rgba(40, 54, 51, 0)),
+    linear-gradient(to left, var(--yuzey) 30%, rgba(40, 54, 51, 0)),
+    linear-gradient(to right, var(--bosluk), rgba(233, 182, 92, 0)),
+    linear-gradient(to left, var(--bosluk), rgba(233, 182, 92, 0));
+  background-position: left center, right center, left center, right center;
+  background-repeat: no-repeat;
+  background-size: 5rem 100%, 5rem 100%, 1.6rem 100%, 1.6rem 100%;
+  background-attachment: local, local, scroll, scroll;
+}

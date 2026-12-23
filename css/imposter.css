@@ -1,0 +1,24 @@
+.kur { padding-block: 5rem; padding-inline: 0.25rem; }
+.kur__k { position: relative; block-size: 15rem; padding: 0.75rem; border: 2px solid var(--metin); background-color: var(--yuzey); background-image: linear-gradient(var(--cizgi-guclu), var(--cizgi-guclu)), linear-gradient(var(--cizgi-guclu), var(--cizgi-guclu)); background-size: 1px 100%, 100% 1px; background-position: center; background-repeat: no-repeat; }
+.kur__k p { margin: 0 0 0.5rem; max-inline-size: none; }
+.kur__i { padding: 0.75rem 1rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; line-height: 1.4; }
+.kur__i[data-adim="0"] { margin-block-end: 0.5rem; }
+.kur__i:not([data-adim="0"]) { position: absolute; }
+.kur__i[data-adim="2"], .kur__i[data-adim="3"], .kur__i[data-adim="4"] { inset-block-start: 50%; inset-inline-start: 50%; }
+.kur__i[data-adim="3"], .kur__i[data-adim="4"] { transform: translate(-50%, -50%); }
+.kur__i[data-adim="4"] { max-inline-size: calc(100% - 2rem); max-block-size: calc(100% - 2rem); overflow: auto; }
+.kur__i[data-tasti] { background-color: var(--tasma); }
+
+.kim { position: relative; padding: 0.75rem 0.75rem 2.5rem; border: 2px dashed var(--cizgi-guclu); min-block-size: 18rem; }
+.kim__a { margin-block-start: 0.5rem; margin-inline-end: 22%; padding: 0.75rem; border: 2px solid var(--cizgi-guclu); min-block-size: 11.5rem; }
+.kim__b { margin-block-start: 0.5rem; margin-inline-end: 38%; padding: 0.5rem; border: 2px solid var(--cizgi-guclu); min-block-size: 6.5rem; }
+.kim [data-tutunan] { border-color: var(--metin); border-style: solid; }
+.kim[data-a] .kim__a { position: relative; }
+.kim[data-b] .kim__b { position: relative; }
+.kim__i { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; inline-size: 3rem; block-size: 3rem; background-color: var(--kutu); color: var(--koyu); font-weight: 800; font-size: 1.4rem; }
+
+.sirali { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1.9rem); max-inline-size: 26rem; }
+.sirali > * { padding: 0.5rem 0.75rem; font-weight: 700; color: var(--koyu); position: relative; }
+.sirali__m { grid-area: 1 / 1 / 4 / 5; background-color: var(--kutu); }
+.sirali__b { grid-area: 3 / 3 / 6 / 7; background-color: var(--metin); display: flex; align-items: flex-end; justify-content: flex-end; }
+.sirali[data-z] .sirali__m { z-index: 1; }

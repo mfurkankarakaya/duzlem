@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar | Düzlem</title>
+<meta name="description" content="Biri sabit genişlikte, öteki kalan yeri alan iki öğe.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/sidebar.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-sidebar.js"></script>
+</head>
+<body data-konu="sidebar">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Sidebar <span class="karsilik">yan sütun</span></h1>
+<p class="giris">İki öğe yan yana. Biri dar kalsın, öteki kalan yeri doldursun. Genişlik hesabı yapmadan, yalnızca iki öğeye farklı iştah vererek kurulur. Sağdakinin iştahını artır, soldakinin payına bak.</p>
+<figure class="deney"><div class="deney__sahne "><div class="cekis" id="cekis"><div class="cekis__y"><b>yan</b><span></span></div><div class="cekis__a"><b>ana</b><span></span></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Ana öğenin flex-grow değeri" id="cekis-secim"><button type="button" data-deger="1" aria-pressed="true"><code>flex-grow: 1</code></button><button type="button" data-deger="3" aria-pressed="false"><code>3</code></button><button type="button" data-deger="10" aria-pressed="false"><code>10</code></button><button type="button" data-deger="999" aria-pressed="false"><code>999</code></button></div><p class="sonuc" id="cekis-sonuc" aria-live="polite"></p></div><figcaption>Yan öğe: flex-basis: 160px, flex-grow: 1. Ana öğe: flex-basis: 0. Sarı bölüm, yan öğenin ideal genişliğinin üstüne aldığı pay.</figcaption></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#kirilma">Nerede kırılır?</a></li><li><a href="#ekran">Ekrana değil, kaba bak</a></li><li><a href="#kullan">Nerelerde çıkar?</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="yan" id="kirilma">
+<div class="yan__kenar istif">
+<h2>Nerede kırılır?</h2>
+<p>Kap daralınca iki öğe sıkışır. Belli bir noktada yan yana durmak anlamını yitirir: yan sütun artık yan sütun değil, eşit iki sütundan biridir. Orada alta inmeli.</p>
+<p>Bunu tek satır söyler: ana öğeye <code>min-inline-size: 50%</code>⁠. "Kabın yarısından dar olacaksam ben bu satırda yokum." Alta inince de <code>flex-grow</code> sayesinde ikisi de tam genişliğe yayılır.</p>
+<p>Kırılma noktasını hiçbir yere yazmadık, ama hesaplanabilir. Önce tahmin et, sonra dene.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="kirilma-kap" data-genislik="520" data-en-az="150"><div class="kirilma" id="kirilma-k"><div>yan</div><div>ana</div></div></div></div><div class="deney__alt istif istif-dar"><div class="ayar" id="kirilma-yan"><label for="kirilma-yan-g">Yan genişliği</label><input id="kirilma-yan-g" type="range" min="80" max="240" step="10" value="100"><output for="kirilma-yan-g"></output></div><div class="ayar" id="kirilma-min"><label for="kirilma-min-g">Ana en az</label><input id="kirilma-min-g" type="range" min="30" max="70" step="5" value="50"><output for="kirilma-min-g"></output></div><div class="ayar" id="kirilma-tahmin"><label for="kirilma-tahmin-g">Tahminin</label><input id="kirilma-tahmin-g" type="range" min="150" max="700" step="10" value="400"><output for="kirilma-tahmin-g"></output></div><div class="secim"><button class="dugme" type="button" id="kirilma-dene">Tahminimi dene</button></div><p class="sonuc" id="kirilma-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="ekran">
+<div class="yan__kenar istif">
+<h2>Ekrana değil, kaba bak</h2>
+<p>Aynı kart bir sayfada geniş sütuna, bir başkasında dar sütuna konabilir. İkisinde de <strong>ekran</strong> aynı genişliktedir, bu yüzden ekrana bakan bir kural iki kartı ayırt edemez.</p>
+<p>Sidebar ekranı bilmez, içinde durduğu kabı bilir. Aynı kod iki yerde iki farklı karar verir. Kitap buna güzel bir ad takıyor: kuantum yerleşim. İki hâli birden taşır, hangisinde olduğu konduğu yerde belli olur.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="ikiyer" id="ikiyer"><div class="ikiyer__k"><div class="kunye"><i></i><p>Tanburi Cemil Bey, tanbur ve kemençe icracısı.</p></div></div><div class="ikiyer__k"><div class="kunye"><i></i><p>Tanburi Cemil Bey, tanbur ve kemençe icracısı.</p></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Kural neye bakıyor?" id="ikiyer-secim"><button type="button" data-deger="ekran" aria-pressed="true">Ekrana: <code>@media</code></button><button type="button" data-deger="kap" aria-pressed="false">Kaba: Sidebar</button></div><p class="sonuc" id="ikiyer-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="kullan">
+<div class="yan__kenar istif">
+<h2>Nerelerde çıkar?</h2>
+<p>Adı yan sütun ama işi çok daha geniş: biri dar biri geniş iki şeyin yan yana durduğu her yer.</p>
+<p><strong>Künye</strong>de resim yan sütundur. <strong>Arama</strong>da düğme yan sütundur ve genişliği hiç yazılmaz; <code>flex-basis</code> verilmeyince içeriğinin genişliğini alır. <strong>Belge</strong> düzeninde menü yandadır.</p>
+<p>İki öğenin boyu varsayılan olarak eşitlenir (⁠<code>align-items: stretch</code>⁠). Doğrudan bir resmi yan öğe yaparsan bu onu uzatıp bozar: ya <code>flex-start</code> ver ya da resmi bir kutunun içine koy.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="kullan-kap" data-genislik="520" data-en-az="180"><div id="kullan-ic"></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Örnek" id="kullan-secim"><button type="button" data-deger="kunye" aria-pressed="true">Künye</button><button type="button" data-deger="arama" aria-pressed="false">Arama</button><button type="button" data-deger="belge" aria-pressed="false">Belge</button></div><div class="secim" role="group" aria-label="Boy" id="kullan-boy"><button type="button" data-deger="esit" aria-pressed="true">Boyları eşitle</button></div><p class="sonuc" id="kullan-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, 1.5rem);
+}
+
+/* dar olan: ideal genişliğini korur */
+.sidebar &gt; :first-child {
+  flex-basis: var(--side, 16rem);
+  flex-grow: 1;
+}
+
+/* geniş olan: kalan yerin neredeyse tamamını alır */
+.sidebar &gt; :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  /* kabın yarısından daralacaksa alt satıra iner */
+  min-inline-size: var(--content-min, 50%);
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;div class="sidebar" style="--side: 12rem"&gt;
+  &lt;nav&gt;Menü&lt;/nav&gt;
+  &lt;main&gt;İçerik&lt;/main&gt;
+&lt;/div&gt;</code></pre>
+<p>Yan öğe sağda dursun istersen HTML sırasını değiştir ve iki kuralın seçicilerini yer değiştir. Sırayı <code>order</code> ile görsel olarak çevirme; klavyeyle gezen kişi ekrandakinden farklı bir sırayla ilerler.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Kitap <code>@container</code> sorgularından "bir gün gelirse" diye söz ediyordu. Geldi. Yalnızca dizilişi değil başka şeyleri de (yazı boyutu, gizlenen bir ayrıntı) kaba göre değiştirmek istiyorsan artık onu kullanabilirsin.</p>
+<p>Dizilişin kendisi için Sidebar hâlâ daha az kod ister ve kırılma noktasını sana hesaplatmaz. Yan sütunu ya da içeriği değiştirince doğru nokta kendiliğinden kayar.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

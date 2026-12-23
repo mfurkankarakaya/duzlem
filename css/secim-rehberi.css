@@ -1,0 +1,23 @@
+.sorgu { min-block-size: 21rem; }
+.sorgu h2 { font-size: 1.5rem; }
+.sorgu__yol { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-block-size: var(--dokunma); color: var(--metin-ikincil); }
+.sorgu__sec { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.sorgu__sec button { min-block-size: 4.5rem; padding: 0.75rem 1rem; border: 1px solid var(--cizgi-guclu); border-radius: var(--kose); background-color: var(--cukur); text-align: start; cursor: pointer; }
+.sorgu__sec button:hover { border-color: var(--metin); background-color: var(--cizgi); }
+.sorgu__sonuc { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.sorgu__sonuc svg { flex: 1 1 12rem; max-inline-size: 18rem; background-color: var(--cukur); align-self: flex-start; }
+.sorgu__sonuc > div { flex: 999 1 0; min-inline-size: 55%; }
+
+#ayni-ic { padding: 0.75rem; background-color: var(--yuzey); --gap: 0.75rem; --threshold: 26rem; --min: 7rem; --side: 7rem; --item: 9rem; }
+#ayni-ic.stack > * + * { margin-block-start: 0.75rem; }
+
+.kagitlar { border-block-start: 1px solid var(--cizgi); }
+.kagit { border-block-end: 1px solid var(--cizgi); }
+.kagit summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; min-block-size: 3.25rem; padding-block: 0.4rem; cursor: pointer; }
+.kagit summary::before { content: "+"; inline-size: 1.25rem; font-size: 1.4rem; line-height: 1; text-align: center; }
+.kagit[open] summary::before { content: "−"; }
+.kagit summary::-webkit-details-marker { display: none; }
+.kagit summary:hover { background-color: var(--yuzey); }
+.kagit__is { color: var(--metin-ikincil); }
+.kagit__ic { padding-block-end: 1.5rem; }
+.dokunulur { display: inline-flex; align-items: center; min-block-size: var(--dokunma); }

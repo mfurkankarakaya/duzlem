@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon | Düzlem</title>
+<meta name="description" content="Yazının yanında bir harf gibi duran ikon.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/icon.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-icon.js"></script>
+</head>
+<body data-konu="icon">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Icon <span class="karsilik">ikon</span></h1>
+<p class="giris">On iki yerleşimin en küçüğü. İkonu yazının yanına koymak kolay, yakıştırmak zor: biraz büyük kalır, biraz aşağı kayar. Çare, ona harf gibi davranmak. Hangi ölçü büyük harfle aynı boyda?</p>
+<figure class="deney"><div class="deney__sahne "><div class="izli boy" id="boy"><div class="boy__s" id="boy-s"><svg class="boy__i" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1,1 9,9 M9,1 1,9"/></svg> <span>Kapat</span></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="İkon boyu" id="boy-secim"><button type="button" data-deger="1em" aria-pressed="true"><code>1em</code></button><button type="button" data-deger="0.75em" aria-pressed="false"><code>0.75em</code></button><button type="button" data-deger="1cap" aria-pressed="false"><code>1cap</code></button><button type="button" data-deger="1ex" aria-pressed="false"><code>1ex</code></button></div><div class="secim" role="group" aria-label="Yazı tipi" id="boy-font"><button type="button" data-deger="sans-serif" aria-pressed="true">Tırnaksız</button><button type="button" data-deger="serif" aria-pressed="false">Tırnaklı</button><button type="button" data-deger="monospace" aria-pressed="false">Sabit genişlikli</button></div><div class="secim" role="group" aria-label="Harf" id="boy-kucuk"><button type="button" data-deger="kucuk" aria-pressed="false">Küçük harfle yaz</button></div><div class="ayar" id="boy-ayar"><label for="boy-ayar-g">Yazı boyutu</label><input id="boy-ayar-g" type="range" min="28" max="110" step="1" value="72"><output for="boy-ayar-g"></output></div><p class="sonuc" id="boy-sonuc" aria-live="polite"></p></div><figcaption>Çizgiler gerçek yazı tipinden ölçülüyor. Alttan üste: taban, x harfinin boyu, büyük harf boyu.</figcaption></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#taban">Taban çizgisi</a></li><li><a href="#aralik">Aradaki boşluk</a></li><li><a href="#ses">İkonun sesi</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Harf gibi</h2>
+<p><code>1em</code> yazı tipinin kutusunun boyudur, harfin değil; bu yüzden büyük harften uzun kalır. Büyük harfler çoğu yazı tipinde bunun dörtte üçüne yakındır, <code>0.75em</code> oradan gelir. <code>1cap</code> ise tahmin etmez, seçili yazı tipinin büyük harf boyunu okur.</p>
+<p>İki şey daha ikonu harfe benzetir. <code>em</code> ile ölçüldüğü için yazıyla birlikte büyür. <code>stroke="currentColor"</code> ile çizildiği için yazının rengini alır.</p>
+<p>Küçük harfli yazıda <code>ex</code> dene. Yine de en dengeli sonuç, yazıyı büyük harfle başlatıp ikonu büyük harf boyunda tutmaktır.</p>
+</section>
+
+<section class="yan" id="taban">
+<div class="yan__kenar istif">
+<h2>Taban çizgisi</h2>
+<p>Satır içindeki SVG, bir harf gibi taban çizgisine oturur. Büyük harf boyundaki ikon için ayrıca bir şey yapman gerekmez.</p>
+<p><code>vertical-align: middle</code> umduğunu vermez. "Orta" derken satırın ortasını değil, küçük harflerin yarısını kasteder.</p>
+<p>Yazıdan büyük bir ikonu ortalamak istersen eksi bir uzunlukla aşağı indir. Ama alta sarkan ikon, satır atlayınca bir sonraki satıra çarpabilir.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="izli taban" id="taban-k"><div class="taban__s"><svg class="taban__i" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1,1 9,9 M9,1 1,9"/></svg> Kapat</div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="vertical-align" id="taban-secim"><button type="button" data-deger="baseline" aria-pressed="true"><code>baseline</code></button><button type="button" data-deger="middle" aria-pressed="false"><code>middle</code></button><button type="button" data-deger="-0.2em" aria-pressed="false"><code>-0.2em</code></button></div><div class="secim" role="group" aria-label="İkon" id="taban-buyuk"><button type="button" data-deger="buyuk" aria-pressed="false">İkonu büyüt</button></div><p class="sonuc" id="taban-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="aralik">
+<div class="yan__kenar istif">
+<h2>Aradaki boşluk</h2>
+<p>HTML'de ikon ile yazı arasına bıraktığın boşluk karakteri çoğu zaman yeterlidir. İki sözcüğün arası kadardır, yazı kaldırılırsa kendiliğinden yok olur, yön değişince de doğru yerde kalır.</p>
+<p>Boyunu sen belirlemek istersen <code>inline-flex</code> o boşluğu yutar, yerine <code>margin-inline-end</code> koyarsın. Bedeli var: yazı olmasa da boşluk kalır.</p>
+<p>İki yöntemi iki durumda da dene.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="izli aralik" id="aralik-k"><div class="aralik__d" id="aralik-d"></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Yöntem" id="aralik-secim"><button type="button" data-deger="dogal" aria-pressed="true">Boşluk karakteri</button><button type="button" data-deger="flex" aria-pressed="false"><code>inline-flex</code> ve <code>margin</code></button></div><div class="secim" role="group" aria-label="Durum" id="aralik-ac"><button type="button" data-deger="rtl" aria-pressed="false"><code>dir="rtl"</code></button><button type="button" data-deger="yalniz" aria-pressed="false">Yalnız ikon</button></div><p class="sonuc" id="aralik-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="ses">
+<h2>İkonun sesi</h2>
+<p>Yanında yazı varsa ikon süstür. <code>aria-hidden="true"</code> ver, ekran okuyucu yalnız yazıyı okusun.</p>
+<p>Yazı yoksa düğmenin adı da yoktur; ekran okuyucu yalnızca "düğme" der. Adı düğmenin kendisine ver:</p>
+<pre data-kod="HTML"><code>&lt;button type="button"&gt;
+  &lt;svg class="icon" viewBox="0 0 10 10" aria-hidden="true"&gt;…&lt;/svg&gt;
+  Kapat
+&lt;/button&gt;
+
+&lt;button type="button" <mark>aria-label="Kapat"</mark>&gt;
+  &lt;svg class="icon" viewBox="0 0 10 10" aria-hidden="true"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+<p>Çarpı ve büyüteç gibi birkaç işaret dışında ikonlar sandığın kadar evrensel değildir. Emin değilsen yazıyı da göster.</p>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.icon {
+  /* büyük harf boyu: önce yaklaşık değer, destek varsa kesini */
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  inline-size: 1cap;
+  block-size: 1cap;
+}
+
+/* aralığı elle vermek istersen */
+.with-icon {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.with-icon .icon {
+  margin-inline-end: var(--space, 0.5em);
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;svg class="icon" viewBox="0 0 10 10" width="0.75em" height="0.75em"
+     stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;
+  &lt;path d="M1,1 9,9 M9,1 1,9" /&gt;
+&lt;/svg&gt;</code></pre>
+<p><code>viewBox</code> çizimin kendi kareli kâğıdıdır: 10'a 10. Çizgi 2 kalınlığında olduğundan uçlar 0 ve 10'a değil 1 ve 9'a konur, yoksa yarısı kesilirdi.</p>
+<p>Boyutu özniteliklere de yazmak bir emniyet kemeridir. CSS yüklenmezse SVG sayfayı kaplayacak kadar büyümez.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Kitap <code>cap</code> biriminin henüz iyi desteklenmediğini yazıyordu. Artık güncel tarayıcıların hepsinde var. Tanımayan tarayıcı satırı atlayıp bir üstteki <code>0.75em</code>⁠'i kullanır.</p>
+<p>Kitaptaki yöntem ikonları ayrı bir <code>icons.svg</code> dosyasından <code>&lt;use&gt;</code> ile çağırır. Sunucudan açılan sitede güzel çalışır, ama bu site gibi doğrudan <code>file://</code> ile açılan sayfada tarayıcı dış dosyaya izin vermez. Çevrimdışı projede ikonları sayfanın içine koy.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

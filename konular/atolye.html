@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atölye | Düzlem</title>
+<meta name="description" content="Yerleşim parçalarını iç içe koyarak arayüz kur, HTML ve CSS kodunu al.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/yerlesimler.css">
+<link rel="stylesheet" href="../css/atolye.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/kodlar.js"></script>
+<script defer src="../js/sayfa-atolye.js"></script>
+</head>
+<body data-konu="atolye">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Atölye</h1>
+<p class="giris">Buraya kadar tek tek çalıştın, şimdi birlikte çalma zamanı. Parçaları iç içe koy, kabı daraltıp dene, beğendiğinin kodunu al. Çalışman bu tarayıcıda saklanır.</p>
+<div class="gorev kutu istif istif-dar"><h2>Görev</h2><div class="secim" role="group" aria-label="Görev seç" id="gorev-secim"><button type="button" data-deger="duyuru" aria-pressed="true">Duyuru kartı</button><button type="button" data-deger="ust" aria-pressed="false">Sayfa üst bölümü</button><button type="button" data-deger="kartlar" aria-pressed="false">Konser kartları</button><button type="button" data-deger="acilis" aria-pressed="false">Açılış bölümü</button><button type="button" data-deger="serbest" aria-pressed="false">Serbest çalış</button></div><p id="gorev-metin"></p><ul class="gorev__l" id="gorev-liste"></ul><p class="sonuc" id="gorev-sonuc" aria-live="polite"></p></div>
+</section>
+
+<section class="istif"><h2>Tezgâh</h2><div class="yan atolye"><div class="yan__kenar istif"><div class="istif istif-dar"><h3>Yapı</h3><p class="ikincil">Bir satıra dokunup seç. Yeni parça, seçili kabın içine girer.</p><div class="agac-a" id="agac" role="group" aria-label="Yapı ağacı"></div><div class="secim" id="islem" role="group" aria-label="Seçili parça"><button type="button" data-is="yukari">Yukarı</button><button type="button" data-is="asagi">Aşağı</button><button type="button" data-is="cogalt">Çoğalt</button><button type="button" data-is="sil">Sil</button><button type="button" data-is="geri">Geri al</button></div></div><div class="istif istif-dar"><h3 id="ayar-baslik">Ayarlar</h3><div id="ayarlar" class="istif istif-dar"></div></div></div><div class="yan__ana istif"><div id="palet" class="istif istif-dar"><p class="ikincil atolye__b">Yerleşim ekle</p><div class="secim"><button type="button" data-ekle="stack">Stack</button><button type="button" data-ekle="box">Box</button><button type="button" data-ekle="center">Center</button><button type="button" data-ekle="cluster">Cluster</button><button type="button" data-ekle="sidebar">Sidebar</button><button type="button" data-ekle="switcher">Switcher</button><button type="button" data-ekle="cover">Cover</button><button type="button" data-ekle="grid">Grid</button><button type="button" data-ekle="frame">Frame</button><button type="button" data-ekle="reel">Reel</button><button type="button" data-ekle="imposter">Imposter</button></div><p class="ikincil atolye__b">İçerik ekle</p><div class="secim"><button type="button" data-ekle="baslik">Başlık</button><button type="button" data-ekle="metin">Metin</button><button type="button" data-ekle="dugme">Düğme</button><button type="button" data-ekle="ikonlu">İkonlu düğme</button><button type="button" data-ekle="etiket">Etiket</button><button type="button" data-ekle="resim">Resim</button></div></div><figure class="deney"><div class="deney__sahne "><div data-kap id="atolye-kap" data-genislik="900" data-en-az="200"><div id="onizleme" class="onizleme"></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Görünüm" id="rontgen-a"><button type="button" data-deger="cizgi" aria-pressed="true">Sınırları göster</button></div><p class="sonuc" id="atolye-sonuc" aria-live="polite"></p></div></figure></div></div></section>
+
+<section class="istif ">
+<h2>Hazır başlangıçlar</h2>
+<p>Boş sayfaya bakakaldıysan birini yükle ve kurcala. Tezgâhtakinin yerine geçer; vazgeçersen "Geri al" düğmesi var.</p>
+<div class="secim" id="sablon"><button type="button" data-s="liste">Kart listesi</button><button type="button" data-s="diyalog">Diyalog</button><button type="button" data-s="kunye">Künye</button><button type="button" data-s="tanitim">Tanıtım sayfası</button><button type="button" data-s="bos">Boş sayfa</button></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kodun</h2>
+<pre data-kod="HTML"><code id="kod-html"></code></pre>
+<pre data-kod="CSS"><code id="kod-css"></code></pre>
+<p>CSS'te yalnız kullandığın yerleşimler var. Varsayılandan farklı ayarlar HTML'de <code>style</code> içine yazılır. Stack'in aralığı ise kendi sınıfını alır; nedenini <a href="stack.html">Stack konusunda</a> görmüştün.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imposter | Düzlem</title>
+<meta name="description" content="Başka içeriğin üstüne bilerek konan, ortalanmış öğe.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/imposter.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-imposter.js"></script>
+</head>
+<body data-konu="imposter">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Imposter <span class="karsilik">bindirme</span></h1>
+<p class="giris">Bir öğeyi <code>position</code> ile yerleştirmek, uçağı otomatik pilottan çıkarmaktır: tarayıcının bütün yerleşim hesaplarını devre dışı bırakır, sorumluluğu alırsın. Bazen gerçekten gerekir. Adım adım kuralım, her adımda ne kazanıp ne kaybettiğimize bakalım.</p>
+<figure class="deney"><div class="deney__sahne "><div class="kur"><div class="kur__k" id="kur-k"><p>Konser programı saat 20.00'de başlıyor. İlk bölümde halk ezgileri, ikinci bölümde çok sesli düzenlemeler var.</p><div class="kur__i" id="kur-i"></div><p>Arada on beş dakika mola verilecek. Kantinde çay ve simit bulunuyor. Salonun kapıları yarım saat önce açılıyor.</p></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Adım" id="kur-secim"><button type="button" data-deger="0" aria-pressed="true">Akışta</button><button type="button" data-deger="1" aria-pressed="false">1. <code>absolute</code></button><button type="button" data-deger="2" aria-pressed="false">2. <code>inset: 50%</code></button><button type="button" data-deger="3" aria-pressed="false">3. <code>translate(-50%, -50%)</code></button><button type="button" data-deger="4" aria-pressed="false">4. Sınırla</button></div><div class="ayar" id="kur-ayar"><label for="kur-ayar-g">İçerik miktarı</label><input id="kur-ayar-g" type="range" min="1" max="10" step="1" value="2"><output for="kur-ayar-g"></output></div><p class="sonuc" id="kur-sonuc" aria-live="polite"></p></div><figcaption>İnce çizgiler kabın tam ortasında kesişiyor.</figcaption></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#kim">Kime göre ortada?</a></li><li><a href="#sira">Üstte kim var?</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Neden yarım geri?</h2>
+<p><code>inset</code> değerleri kabı ölçer: %50, kabın yarısı. Öğenin sol üst <strong>köşesi</strong> ortaya gelir, kendisi değil. Öğenin yarısı kadar geri çekilmesi gerekir ama boyunu bilmiyoruz.</p>
+<p><code>transform</code> içindeki yüzdeler ise öğenin <strong>kendisini</strong> ölçer. <code>translate(-50%, -50%)</code>⁠, "ne kadar büyüksen yarın kadar geri gel" demektir. İçerik değişse de ortalama bozulmaz, hiçbir boyu elle yazmazsın.</p>
+</section>
+
+<section class="yan" id="kim">
+<div class="yan__kenar istif">
+<h2>Kime göre ortada?</h2>
+<p><code>position: absolute</code> öğesi, yukarı doğru bakıp <code>position</code> değeri verilmiş <strong>ilk</strong> atasını bulur ve ona göre yerleşir. Bulamazsa belgeye göre.</p>
+<p>Bir atayı ölçü noktası yapmak için ona <code>position: relative</code> vermek yeter; kendisi yerinden oynamaz.</p>
+<p><code>fixed</code> ise atalara bakmaz, pencereye tutunur ve sayfa kaysa da yerinde kalır. Bir istisna: atalardan birinde <code>transform</code> varsa pencere yerine ona tutunur.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="kim" id="kim-k"><span>belge</span><div class="kim__a"><span>dış kutu</span><div class="kim__b"><span>iç kutu</span><div class="kim__i">?</div></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="position: relative verilenler" id="kim-ac"><button type="button" data-deger="a" aria-pressed="false">Dış kutu <code>relative</code></button><button type="button" data-deger="b" aria-pressed="false">İç kutu <code>relative</code></button></div><p class="sonuc" id="kim-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="sira">
+<div class="yan__kenar istif">
+<h2>Üstte kim var?</h2>
+<p>İki öğe aynı yeri paylaşınca, HTML'de <strong>sonra yazılan</strong> üstte görünür. Bindirmek için çoğu zaman <code>z-index</code> gerekmez; öğeyi sona yazman yeter.</p>
+<p><code>z-index</code>⁠, bu sırayı elle bozmaktır. Biri 10 yazar, öteki 100, bir başkası 9999. Yarış başlamadan sırayı düzeltmek daha kolaydır.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="sirali" id="sirali-k"></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Değişiklik" id="sirali-ac"><button type="button" data-deger="cevir" aria-pressed="false">HTML sırasını çevir</button><button type="button" data-deger="z" aria-pressed="false">Mavi öğeye <code>z-index: 1</code></button></div><p class="sonuc" id="sirali-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>/* üstüne konacağı kap: position: relative */
+.imposter {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  /* kaptan taşma, gerekirse kendi içinde kay */
+  max-inline-size: calc(100% - var(--margin, 1rem) * 2);
+  max-block-size: calc(100% - var(--margin, 1rem) * 2);
+  overflow: auto;
+  /* Stack ya da Cover içindeyse oradan gelen boşluğu alma */
+  margin-block: 0;
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;div style="position: relative"&gt;
+  &lt;p&gt;Altta kalan içerik&lt;/p&gt;
+  &lt;div class="imposter"&gt;
+    &lt;div class="box"&gt;Devamını okumak için giriş yap.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>Pencereye göre ortalamak için <code>position: fixed</code> yaz. Kaptan bilerek taşırmak istiyorsan (konuşma balonu gibi) en çok boy satırlarını ve <code>overflow</code>⁠'u çıkar.</p>
+<p>Üstünü örttüğün içerik ekranda okunmuyorsa ekran okuyucuya da söyle: alttaki bölüme <code>aria-hidden="true"</code> ver. İçinde odaklanılabilir öğe olmadığından emin ol.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Ortalamanın daha yeni bir yazımı var. Öğeye bir genişlik ya da <code>fit-content</code> verirsen <code>inset: 0; margin: auto</code> konumlanmış öğeyi tam ortalar. Kitap (s. 233) <code>margin: auto</code>⁠'nun burada işe yaramadığını söylüyor, artık yarıyor. <code>transform</code> kullanmadığı için yazıların bulanıklaşma riski de olmaz.</p>
+<p>Gerçek bir iletişim penceresi yapıyorsan kendin kurma: <code>&lt;dialog&gt;</code> öğesini <code>showModal()</code> ile aç. Ortalama, arka planı kapatma, odağı içeride tutma ve Esc ile kapanma hazır gelir. Imposter, pencere olmayan bindirmeler için kalsın.</p>
+<p>Kitapta s. 237'deki örnekte anlatılan <code>overflow: auto</code> satırı kodda unutulmuş; son sürümde ve burada var.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

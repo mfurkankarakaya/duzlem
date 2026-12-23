@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster | Düzlem</title>
+<meta name="description" content="Boyları farklı öğeleri sözcükler gibi saran yerleşim.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/cluster.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-cluster.js"></script>
+</head>
+<body data-konu="cluster">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Cluster <span class="karsilik">küme</span></h1>
+<p class="giris">Nota yazarken ölçüler dizeğe sığmayınca kalanlar alt dizeğe iner. Hiçbir ölçü bölünmez, hiçbiri sayfadan taşmaz. Etiketler, düğmeler ve menü bağlantıları da böyle davranmalı. CSS'in bunu tek satırda yapabilmesi üç kuşak sürdü. Dört yöntemi de aynı etiketlerle dene.</p>
+<figure class="deney"><div class="deney__sahne "><div data-kap id="kusak" data-genislik="480" data-en-az="200"><div class="kusak izli" id="kusak-k"><div class="kusak__ic"></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Kuşak" id="kusak-secim"><button type="button" data-deger="inline" aria-pressed="true"><code>inline-block</code></button><button type="button" data-deger="tekyon" aria-pressed="false">Sona ve alta <code>margin</code></button><button type="button" data-deger="negatif" aria-pressed="false">Negatif <code>margin</code></button><button type="button" data-deger="gap" aria-pressed="false"><code>gap</code></button></div><p class="sonuc" id="kusak-sonuc" aria-live="polite"></p></div><figcaption>Kesikli çizgi içeriğin durması gereken alanı gösterir. Sarı parçalar gerçek boşluklar, mercan olanlar yanlış yere düşenler.</figcaption></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#hiza">Hizalama</a></li><li><a href="#ust">Sayfa başlığı</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Neden ızgara değil?</h2>
+<p>Sözcükler ızgaraya dizilmez. "Ve" ile "kontrbas" aynı genişlikte sütunlara konsa satır delik deşik olurdu. Etiketler ve düğmeler de sözcük gibidir: her biri kendi içeriği kadar geniş olmalı, satır dolunca bütün olarak aşağı inmeli.</p>
+<p><code>flex-wrap: wrap</code> bu akışı, <code>gap</code> ise aradaki boşluğu verir. <code>gap</code> yalnızca öğelerin <strong>arasına</strong> girer; satır başına, satır sonuna, en alta asla. Eski yöntemlerin çözmeye çalıştığı şey tam olarak buydu.</p>
+</section>
+
+<section class="yan" id="hiza">
+<div class="yan__kenar istif">
+<h2>Hizalama</h2>
+<p>Boşluk artık kenarlara karışmadığı için kümeyi istediğin yana dayayabilirsin. <code>justify-content</code> satır içindeki, <code>align-items</code> dikey hizayı belirler.</p>
+<p>Etiket ekle, çıkar, kabı daralt. Aralık hiç bozulmayacak.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="hiza-kap" data-genislik="520" data-en-az="180"><div class="hizali" id="hizali"></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="justify-content" id="hiza-secim"><button type="button" data-deger="flex-start" aria-pressed="true"><code>flex-start</code></button><button type="button" data-deger="center" aria-pressed="false"><code>center</code></button><button type="button" data-deger="flex-end" aria-pressed="false"><code>flex-end</code></button><button type="button" data-deger="space-between" aria-pressed="false"><code>space-between</code></button></div><div class="secim"><button class="dugme" type="button" id="hiza-ekle">Etiket ekle</button><button class="dugme" type="button" id="hiza-cikar">Etiket çıkar</button></div><p class="sonuc" id="hiza-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="ust">
+<div class="yan__kenar istif">
+<h2>Sayfa başlığı</h2>
+<p>Logo bir uçta, menü öteki uçta. Yer kalmayınca menünün tamamı logonun altına insin istiyoruz. Sorgu yazmadan olur.</p>
+<p>Bütün bağlantıları logoyla aynı kümeye koyarsan bağlantılar <strong>tek tek</strong> iner: birkaçı logonun yanında, birkaçı altında kalır. Menüyü kendi kümesine koyarsan dıştaki küme onu tek bir öğe sayar ve bütün olarak indirir.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="ustb" data-genislik="720" data-en-az="200"><div class="ustb" id="ustb-ic"></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Yapı" id="ustb-secim"><button type="button" data-deger="ic" aria-pressed="true">İç içe iki Cluster</button><button type="button" data-deger="tek" aria-pressed="false">Tek Cluster</button></div><p class="sonuc" id="ustb-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, 1rem);
+  justify-content: flex-start;
+  align-items: center;
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;header class="cluster" style="justify-content: space-between"&gt;
+  &lt;a href="/"&gt;Logo&lt;/a&gt;
+  &lt;nav&gt;
+    &lt;ul class="cluster" role="list"&gt;
+      &lt;li&gt;&lt;a href="/konserler"&gt;Konserler&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/provalar"&gt;Provalar&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+<p>Kümeler çoğunlukla bir listedir. Gerçek liste öğesi kullanırsan ekran okuyucu "liste, dört öğe" diye haber verir ve dinleyen kişi önünde ne olduğunu bilir.</p>
+<p><code>var(--gap, 1rem)</code> içindeki ikinci değer yedektir: <code>--gap</code> tanımlanmamışsa <code>1rem</code> kullanılır. Varsayılanı ve ayarı tek satırda yazmış olursun.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Kitap 2021'de flex için <code>gap</code> desteğinin yeni geldiğini söyleyip eski tarayıcılar için negatif <code>margin</code> yöntemini de anlatıyordu. Bugün o yönteme gerek yok; onu bu sayfada yalnızca eski projelerde karşına çıkarsa tanıyasın diye tuttuk.</p>
+<p>O dönemin ilginç bir tuzağı: <code>@supports (gap: 1rem)</code> sorusu, <code>gap</code>⁠'i yalnız Grid'de tanıyan tarayıcıda da "evet" cevabını alıyordu. Bir özelliğin desteklenmesi, her yerleşimde desteklendiği anlamına gelmez.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

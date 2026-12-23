@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel | Düzlem</title>
+<meta name="description" content="Yana doğru uzayan ve kendi içinde kayan tek satır.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/reel.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/ses.js"></script>
+<script defer src="../js/sayfa-reel.js"></script>
+</head>
+<body data-konu="reel">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Reel <span class="karsilik">şerit</span></h1>
+<p class="giris">Müzik yazılımında parçanın kaç ölçü süreceğini baştan söylemezsin; ölçü ekledikçe zaman çizgisi sağa uzar, sen de içinde gezersin. Reel aynı fikrin web hâlidir. Vuruşlara dokun, çal, ölçü ekle.</p>
+<figure class="deney"><div class="deney__sahne "><div class="sira"><div class="sira__ad" aria-hidden="true"><span>Düm</span><span>Tek</span><span>Zil</span></div><div class="sira__serit" id="sira" tabindex="0" role="region" aria-label="Zaman çizgisi, yana kaydırılabilir"></div></div></div><div class="deney__alt istif istif-dar"><div class="secim"><button class="dugme" type="button" id="sira-cal">Çal</button><button class="dugme" type="button" id="sira-ekle">Ölçü ekle</button><button class="dugme" type="button" id="sira-cikar">Ölçü çıkar</button></div><div class="ayar" id="sira-hiz"><label for="sira-hiz-g">Hız</label><input id="sira-hiz-g" type="range" min="60" max="180" step="5" value="110"><output for="sira-hiz-g"></output></div><p class="sonuc" id="sira-sonuc" aria-live="polite"></p></div><figcaption>Başlangıçtaki kalıp düyek: düm, tek, tek, düm, tek. Şerit çalarken kendiliğinden kaymaz, gezmek sende.</figcaption></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#bitti">"Hepsi bu kadar" yanılgısı</a></li><li><a href="#isaret">Kaydırılabileceğini göster</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Sarma olmazsa kaydırma olur</h2>
+<p>Cluster'dan tek bir satır eksik: <code>flex-wrap</code>⁠. Öğeler alta inemeyince yana taşar. <code>overflow-x: auto</code> bu taşmayı sayfaya değil, şeridin içine hapseder. Hazır kaydırıcı eklentilerinin yüzlerce satırla yaptığı işin özü bu iki satırdır.</p>
+<p>Kaydırma tarayıcının kendi işi olduğundan parmakla, fareyle, çubukla ve klavyeyle çalışır. Hiçbirini sen yazmazsın.</p>
+<p>Yalnız bir kural var: aynı öğe hem yana hem aşağı kaymasın. İki yönde birden kayan bir kutuda yazı okumak, haritayı bir delikten okumaya benzer; WCAG de bunu hata sayar.</p>
+</section>
+
+<section class="yan" id="bitti">
+<div class="yan__kenar istif">
+<h2>"Hepsi bu kadar" yanılgısı</h2>
+<p>Kartlara %25 genişlik verirsen tam dört tanesi sığar. Kenar kusursuz durur ve bakan kişi beşinci kart olduğunu hiç düşünmez.</p>
+<p>Son görünen kartın <strong>yarım kalması</strong> iyi bir işarettir. Bu yüzden şeritte yüzdeden çok <code>rem</code> ya da <code>ch</code> kullanılır: genişlik kaptan bağımsız olunca kenar nadiren tam denk gelir.</p>
+<p>Genişliği seç, sonra kabı oynat.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="bitti-kap" data-genislik="480" data-en-az="200"><div class="bitti" id="bitti-k" tabindex="0" role="region" aria-label="Kart şeridi"></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Kart genişliği" id="bitti-secim"><button type="button" data-deger="25%" aria-pressed="true"><code>25%</code></button><button type="button" data-deger="50%" aria-pressed="false"><code>50%</code></button><button type="button" data-deger="8.5rem" aria-pressed="false"><code>8.5rem</code></button><button type="button" data-deger="40%" aria-pressed="false"><code>40%</code></button></div><p class="sonuc" id="bitti-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="isaret">
+<div class="yan__kenar istif">
+<h2>Kaydırılabileceğini göster</h2>
+<p>Bazı sistemler kaydırma çubuğunu gizler. Çubuğu renklendirip görünür tutmak hem haber verir hem sürüklenebilir bir tutamak sağlar.</p>
+<p>Menü gibi yerlerde çubuk ağır kaçar. O zaman kenar gölgeleri iş görür: dört arka plan katmanından ikisi yerinde durur, ikisi içerikle birlikte kayar ve uca gelince gölgeyi örter. Lea Verou'nun bulduğu bu yöntem JavaScript istemez.</p>
+<p>Şeridi baştan sona kaydırıp üçünü karşılaştır.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="isaret" id="isaret-k" tabindex="0" role="region" aria-label="Makam şeridi"></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="İşaret" id="isaret-secim"><button type="button" data-deger="cubuk" aria-pressed="true">Görünür çubuk</button><button type="button" data-deger="golge" aria-pressed="false">Kenar gölgesi</button><button type="button" data-deger="yok" aria-pressed="false">Hiçbiri</button></div><p class="sonuc" id="isaret-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.reel {
+  display: flex;
+  gap: var(--gap, 1rem);
+  overflow-x: auto;
+}
+
+/* küçülme yok: sığmayan yana uzar */
+.reel &gt; * {
+  flex: 0 0 var(--item, auto);
+}</code></pre>
+<pre data-kod="CSS"><code>/* Çubuğu görünür ve renkli tut */
+.reel {
+  scrollbar-color: #e9b65c #18221f; /* tutamak, yol */
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;div class="reel" style="--item: 16rem" tabindex="0" role="region" aria-label="Son konserler"&gt;
+  &lt;div&gt;…&lt;/div&gt;
+  &lt;div&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>Şeridin yüksekliğini yazma, en uzun kart belirlesin. Kartlara sabit genişlik burada serbesttir: yer sağa doğru istendiği kadar açılır, uzun metin kartı aşağı uzatır.</p>
+<p>İçinde bağlantı ya da düğme yoksa <code>tabindex="0"</code> ver; klavyeyle gelen kişi odaklanıp ok tuşlarıyla kaydırabilir.</p>
+<p>Taşma olup olmadığını bilmen gerekirse iki değeri karşılaştırman yeter:</p>
+<pre data-kod="JavaScript"><code>const serit = document.querySelector('.reel');
+new ResizeObserver(() =&gt; {
+  serit.classList.toggle('tasiyor', serit.scrollWidth &gt; serit.clientWidth);
+}).observe(serit);</code></pre>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Kitap (s. 214) şeridin sonundaki iç boşluğun yok sayıldığını anlatır ve bunu sözde öğeyle çözer. Güncel tarayıcılarda <code>padding</code> sonda da görünüyor, <code>gap</code> de serbestçe kullanılabiliyor; hileye gerek kalmadı.</p>
+<p>Kitabın sınıflı sürümünde (s. 223) bazı seçiciler <code>reel-l::-webkit-scrollbar</code> diye yazılmış. O ad yalnızca özel öğe sürümünde var, <code>.reel</code> sınıfına işlemez. <code>scrollbar-color</code> artık standart olduğu için bu ön ekli yazımlara çoğu zaman gerek yok.</p>
+<p>Kartların kenara oturarak durmasını istersen <code>scroll-snap-type: x proximity</code> ve çocuklara <code>scroll-snap-align: start</code> ekleyebilirsin.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

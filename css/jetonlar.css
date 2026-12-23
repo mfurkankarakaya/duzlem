@@ -1,0 +1,113 @@
+/* Düzlem: değişkenler ve evrensel stiller.
+   Ölçüler rem tabanlı, yönler mantıksal (inline / block). */
+
+:root {
+  /* Zemin ve metin */
+  --zemin: #1f2b29;
+  --yuzey: #283633;
+  --cukur: #18221f;
+  --cizgi: #4a5e58;
+  --cizgi-guclu: #7b918a;
+  --metin: #e3e8e1;
+  --metin-ikincil: #a9b8b0;
+
+  /* Anlam renkleri: her sayfada aynı şeyi söylerler */
+  --kutu: #8ec5d6;
+  --bosluk: #e9b65c;
+  --tasma: #f0937d;
+  --dogru: #9ccb8b;
+  --koyu: #0a1311; /* anlam renklerinin üstüne yazılan metin */
+
+  /* Modüler ölçek: satır yüksekliğiyle aynı oran */
+  --oran: 1.5;
+  --s0: 1rem;
+  --s1: calc(var(--s0) * var(--oran));
+  --s2: calc(var(--s1) * var(--oran));
+  --s3: calc(var(--s2) * var(--oran));
+  --s4: calc(var(--s3) * var(--oran));
+  --s-1: calc(var(--s0) / var(--oran));
+  --s-2: calc(var(--s-1) / var(--oran));
+  --s-3: calc(var(--s-2) / var(--oran));
+
+  --olcu: 64ch;
+  --ince: 1px;
+  --kose: 0.25rem;
+  --dokunma: max(44px, 2.75rem);
+
+  --yazi: "Segoe UI", "Noto Sans", Roboto, "Helvetica Neue", system-ui, sans-serif;
+  --kod: "Cascadia Mono", "DejaVu Sans Mono", Consolas, Menlo, "Noto Sans Mono", monospace;
+
+  color-scheme: dark;
+  accent-color: var(--bosluk);
+}
+
+/* 1. Evrensel */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* --yazi-orani, üstteki A− / A+ düğmelerinden gelir.
+     Taban kullanıcının tarayıcı ayarıdır, büyük ekranda hafifçe büyür. */
+  font-size: calc(var(--yazi-orani, 1) * (100% + 0.2vw));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background-color: var(--zemin);
+  color: var(--metin);
+  font-family: var(--yazi);
+  line-height: var(--oran);
+}
+
+/* 2. Öğeler */
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+/* vw sınırı: dar ekranda yazı çok büyütülünce uzun sözcük sayfayı taşırmasın */
+h1 { font-size: min(var(--s3) * 0.95, 14vw); letter-spacing: -0.025em; }
+h2 { font-size: min(var(--s2) * 0.85, 11.5vw); letter-spacing: -0.015em; }
+h3 { font-size: 1.2rem; }
+/* Türkçe karşılık: başlıktan ayrılır ama uzaktan da okunur */
+.karsilik { font-weight: 500; color: #ccd8cf; }
+
+/* Ölçü aksiyomu: hiçbir metin satırı --olcu'yu aşmaz */
+h1, h2, h3, p, li, dd, figcaption {
+  max-inline-size: var(--olcu);
+}
+
+h1, h2, h3, p, li, dd, td { overflow-wrap: break-word; }
+
+a { color: var(--kutu); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.15em; }
+
+img, svg { max-inline-size: 100%; }
+
+code, pre, output { font-family: var(--kod); }
+/* Tireli özellik adları ortadan bölünmesin; sığmazsa bütün olarak alt satıra insin */
+code { display: inline-block; max-inline-size: 100%; font-size: 0.9em; overflow-wrap: anywhere; }
+pre code { display: block; max-inline-size: none; overflow-wrap: normal; }
+
+button, input, select { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--metin);
+  outline-offset: 3px;
+}
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

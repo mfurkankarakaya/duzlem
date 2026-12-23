@@ -1,0 +1,33 @@
+.ezme { display: flex; flex-direction: column; background-color: var(--yuzey); padding: 1rem; }
+.ezme > * { margin-block: 0; max-inline-size: none; }
+.ezme > * + * { margin-block-start: 1.5rem; }
+.ezme__o { box-sizing: content-box; }
+.ezme[data-kural] .ezme__o { inline-size: min(20rem, 100% - 2rem); }
+.ezme[data-kural="kisa"] .ezme__o { margin: 0 auto; }
+.ezme[data-kural="mantik"] .ezme__o { margin-inline: auto; }
+
+.goz { margin: 0; max-inline-size: 46ch; line-height: 1.7; padding-inline: 1rem; box-sizing: content-box; }
+.goz[data-tur="yazi"] { text-align: center; margin-inline: auto; }
+.goz[data-tur="sutun"] { margin-inline: auto; }
+.izler svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; overflow: visible; }
+.izler polyline { fill: none; stroke: var(--bosluk); stroke-width: 2; }
+.izler circle { fill: var(--metin); }
+
+.pay {
+  max-inline-size: 24ch;
+  margin-inline: auto;
+  min-block-size: 6rem;
+  color: var(--koyu);
+  font-weight: 600;
+  background-image: linear-gradient(var(--kutu), var(--kutu)), linear-gradient(var(--bosluk), var(--bosluk));
+  background-clip: content-box, padding-box;
+  background-origin: content-box, padding-box;
+}
+.pay span { display: block; padding: 0.5rem; }
+.pay[data-tur="ic"], .pay[data-tur="dis"] { padding-inline: 1.5rem; }
+.pay[data-tur="dis"] { box-sizing: content-box; }
+
+.icten { max-inline-size: 30rem; margin-inline: auto; padding: 1rem; background-color: var(--yuzey); display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.icten p { margin: 0; }
+.icten[data-acik] { align-items: center; }
+.icten__resim { display: flex; align-items: center; justify-content: center; inline-size: 5rem; block-size: 5rem; font-size: 2.5rem; background-color: var(--kutu); color: var(--koyu); }

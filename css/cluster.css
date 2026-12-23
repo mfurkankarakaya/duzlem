@@ -1,0 +1,17 @@
+.kusak { padding: 1rem; background-color: var(--yuzey); }
+.kusak::before { content: ""; position: absolute; inset: 1rem; outline: 1px dashed var(--cizgi-guclu); pointer-events: none; }
+.kusak .parca { white-space: nowrap; }
+.kusak[data-tur="inline"] .parca { display: inline-block; }
+.kusak[data-tur="inline"] .parca + .parca { margin-inline-start: 0.75rem; }
+.kusak[data-tur="tekyon"] .kusak__ic { display: flex; flex-wrap: wrap; }
+.kusak[data-tur="tekyon"] .parca { margin-inline-end: 0.75rem; margin-block-end: 0.75rem; }
+.kusak[data-tur="negatif"] .kusak__ic { display: flex; flex-wrap: wrap; margin: -0.375rem; }
+.kusak[data-tur="negatif"] .parca { margin: 0.375rem; }
+.kusak[data-tur="gap"] .kusak__ic { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.hizali { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 0.75rem; min-block-size: 8rem; align-content: flex-start; background-color: var(--yuzey); }
+
+.ustb { padding: 1rem; background-color: var(--yuzey); }
+.ustb .kume-d { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; }
+.ustb .kume-i { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ustb .logo { padding: 0.5rem 1rem; background-color: var(--metin); color: var(--koyu); font-weight: 700; font-size: 1.1rem; }

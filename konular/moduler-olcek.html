@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modüler ölçek | Düzlem</title>
+<meta name="description" content="Boşlukları ve yazı boyutlarını tek bir orandan türetmek, gözle ve kulakla.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/moduler-olcek.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/ses.js"></script>
+<script defer src="../js/sayfa-moduler-olcek.js"></script>
+</head>
+<body data-konu="moduler-olcek">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Modüler ölçek</h1>
+<p class="giris">Telin yarısına basınca bir oktav, üçte ikisine basınca bir beşli tizini duyarsın. Uyumlu gelen sesler arasında basit oranlar vardır. Boşluklar ve yazı boyutları da tek bir orandan türeyebilir. Oranı seç, bas ve dinle.</p>
+<figure class="deney"><div class="deney__sahne "><div class="basamak" id="basamak"></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Oran" id="oran-secim"><button type="button" data-deger="1.5" aria-pressed="true">1,5 tam beşli</button><button type="button" data-deger="1.125" aria-pressed="false">1,125 büyük ikili</button><button type="button" data-deger="1.2" aria-pressed="false">1,2 küçük üçlü</button><button type="button" data-deger="1.25" aria-pressed="false">1,25 büyük üçlü</button><button type="button" data-deger="1.3333" aria-pressed="false">1,333 tam dörtlü</button><button type="button" data-deger="1.618" aria-pressed="false">1,618 altın oran</button><button type="button" data-deger="2" aria-pressed="false">2 oktav</button></div><div class="secim"><button class="dugme" type="button" id="oran-cal">Ölçeği çal</button></div><p class="sonuc" id="oran-sonuc" aria-live="polite"></p></div><figcaption>Her kareye dokunup tek tek de dinleyebilirsin. Karenin kenarı ne kadar büyürse ses o kadar tizleşir.</figcaption></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#carp">Toplamak mı, çarpmak mı?</a></li><li><a href="#sayfa-oran">Aynı oran, bütün sayfa</a></li><li><a href="#degisken">CSS ile kurmak</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Neden tek bir sayı?</h2>
+<p>Göz kararı verilen boşluklar 14, 18, 22, 25 diye dağılır. Hiçbiri tek başına yanlış değildir ama yan yana gelince aralarında bir ilişki duyulmaz. Akortsuz bir çalgı gibi: her tel ses verir, birlikte ses vermezler.</p>
+<p>Ölçek, seçenekleri azaltır. "Kaç piksel olsun?" sorusunun yerine "bir basamak yukarı mı, aşağı mı?" sorusu gelir. En doğal başlangıç satır yüksekliğidir, çünkü sayfada en çok o tekrar eder. Satır yüksekliği 1,5 ise oranı da 1,5 almak metinle boşluğu aynı vuruşa oturtur.</p>
+<p>Hangi oranı seçtiğinden çok, seçtiğine bağlı kalman önemlidir. Altın oranın bu işte özel bir üstünlüğü yok.</p>
+</section>
+
+<section class="yan" id="carp">
+<div class="yan__kenar istif">
+<h2>Toplamak mı, çarpmak mı?</h2>
+<p>Her adımda 1,5 <strong>eklersen</strong> eşit aralıklı bir merdiven çıkar: 1,5, 3, 4,5, 6. Her adımda 1,5 ile <strong>çarparsan</strong> her basamak bir öncekinin aynı katı olur.</p>
+<p>Kulak çarpmayı duyar. Aynı oranla ilerleyen sesler sana eşit adımlar gibi gelir. Eşit miktar eklenen frekanslar ise doğuşkanlar dizisini verir: önce oktav, sonra beşli, dörtlü, üçlü... adımlar gittikçe daralır.</p>
+<p>İkisini de çal ve satırların sonundaki katlara bak.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="dizi" id="dizi"></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Yöntem" id="dizi-secim"><button type="button" data-deger="carp" aria-pressed="true">Her adımda × 1,5</button><button type="button" data-deger="topla" aria-pressed="false">Her adımda + 1,5</button></div><div class="secim"><button class="dugme" type="button" id="dizi-cal">Çal</button></div><p class="sonuc" id="dizi-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="sayfa-oran">
+<div class="yan__kenar istif">
+<h2>Aynı oran, bütün sayfa</h2>
+<p>Aşağıdaki küçük yazıda başlık, ara başlık, dipnot ve bütün boşluklar aynı ölçekten geliyor. Oranı değiştirmek tek bir sayıyı değiştirmek demek.</p>
+<p>Küçük oranlar sakin ve yoğun bir sayfa verir, büyük oranlar gösterişli ve seyrek. Yoğun bir tablo sayfası ile konser afişi aynı oranı istemez.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><article class="yazi" id="yazi"><h3>Usul nedir?</h3><h4>Vuruşların düzeni</h4><p>Usul, güçlü ve zayıf vuruşların belli bir sırayla dizilmesidir. Düm ve tek ile gösterilir.</p><small>Kaynak: ders notları</small></article></div><div class="deney__alt istif istif-dar"><div class="ayar" id="yazi-ayar"><label for="yazi-ayar-g">Oran</label><input id="yazi-ayar-g" type="range" min="1.1" max="2" step="0.05" value="1.5"><output for="yazi-ayar-g"></output></div><p class="sonuc" id="yazi-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="degisken">
+<h2>CSS ile kurmak</h2>
+<p>Tarayıcı çarpmayı da bölmeyi de <code>calc()</code> ile yapar. Her basamak bir öncekinden türer; <code>--ratio</code> değişince hepsi değişir.</p>
+<pre data-kod="CSS"><code>:root {
+  <mark>--ratio: 1.5;</mark>
+  --s0: 1rem;
+  --s1: calc(var(--s0) * var(--ratio));
+  --s2: calc(var(--s1) * var(--ratio));
+  --s3: calc(var(--s2) * var(--ratio));
+  --s-1: calc(var(--s0) / var(--ratio));
+  --s-2: calc(var(--s-1) / var(--ratio));
+}
+
+.box { padding: var(--s1); }</code></pre>
+<p>Aynı değerlere JavaScript de ulaşabilir. Böylece ölçek iki dilin ortak ayarı olur:</p>
+<pre data-kod="JavaScript"><code>const kok = getComputedStyle(document.documentElement);
+const s3 = kok.getPropertyValue('--s3');</code></pre>
+<p>Bir bileşen yalnızca ölçekteki değerleri kabul etsin istiyorsan, uzunluk yerine basamak numarası iste ve denetle:</p>
+<pre data-kod="JavaScript"><code>// "2", "0" ve "-1" geçer, "1.25rem" geçmez
+if (!/^-?\d$/.test(deger)) {
+  console.error('Ölçekten bir basamak ver: -2, -1, 0, 1, 2…');
+}</code></pre>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Üs almak artık CSS'te var, basamakları tek tek yazmadan <code>calc(pow(1.5, 3) * 1rem)</code> diyebilirsin. Kitaptaki örnek (s. 56) orana birim eklediği için, yani <code>1.5rem</code> yazdığı için çalışmaz: <code>pow()</code> yalnızca birimsiz sayı alır, birimi sonra çarparsın.</p>
+<p>Kitaptaki denetim ifadesi (s. 59) eksi basamakları kabul ettiğini söyler ama <code>-1</code> değerini geri çevirir. Yukarıdaki sürüm onu da kabul ediyor.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

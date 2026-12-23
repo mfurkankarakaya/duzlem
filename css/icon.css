@@ -1,0 +1,19 @@
+.boy { display: flex; justify-content: center; align-items: center; min-block-size: 11rem; overflow: hidden; }
+.boy__s { font-size: calc(var(--b, 72) * 1px); line-height: 1.3; font-weight: 600; white-space: nowrap; }
+.boy__i { color: var(--kutu); display: inline-block; }
+.boy__i, .taban__i, .aralik svg { max-inline-size: none; overflow: visible; }
+.rehber-c { position: absolute; inset-inline: 0; block-size: 0; border-block-start: 2px dashed var(--cizgi-guclu); }
+.rehber-c span { position: absolute; inset-inline-start: 0; inset-block-end: 1px; font-size: 0.85rem; color: var(--metin-ikincil); line-height: 1.1; }
+.rehber-c[data-ad="x boyu"] span { inset-inline: auto 0; }
+.rehber-c[data-ad="taban"] { border-color: var(--metin); border-block-start-style: solid; }
+
+.taban { display: flex; justify-content: center; padding-block: 1rem; overflow: hidden; }
+.taban__s { font-size: min(4rem, 14vw); line-height: 1.3; font-weight: 600; }
+.taban__i { inline-size: 0.75em; block-size: 0.75em; color: var(--kutu); }
+.taban[data-buyuk] .taban__i { inline-size: 1.15em; block-size: 1.15em; }
+
+.aralik { display: flex; justify-content: center; padding-block: 1rem; }
+.aralik__d { padding: 1rem 1.25rem; border: 2px solid var(--metin); font-size: 2rem; line-height: 1.3; font-weight: 600; }
+.aralik__d svg { inline-size: 0.75em; block-size: 0.75em; color: var(--kutu); }
+.aralik__d[data-tur="flex"] { display: inline-flex; align-items: baseline; }
+.aralik__d[data-tur="flex"] svg { margin-inline-end: 0.75em; }

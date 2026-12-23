@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aksiyomlar | Düzlem</title>
+<meta name="description" content="Bütün tasarımı yöneten kısa kurallar ve satır uzunluğu örneği.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/aksiyomlar.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-aksiyomlar.js"></script>
+</head>
+<body data-konu="aksiyomlar">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Aksiyomlar</h1>
+<p class="giris">Göz satırın sonuna gelince bir sonrakinin başını arar. Satır çok uzunsa kaybolur, çok kısaysa sürekli zıplar. Rahat aralık kabaca 45 ile 75 karakter arasıdır. Yazı boyutunu değiştir, hangi kural bu aralıkta kalıyor?</p>
+<figure class="deney"><div class="deney__sahne "><div class="okuma"><p id="okuma">Zeybek ağır bir danstır. Oyuncu kollarını açar, dizini yere indirir ve her hareketin sonunda kısa bir an bekler. Dokuz zamanlı ölçü bu beklemeye yer bırakır: iki, iki, iki ve sondaki üç. Ezgiyi çalan da aynı boşluğu duyar; acele ederse dansın ağırlığı kaybolur. Usta bir zeybek, notaların arasını çalmayı bilir.</p></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Ölçü kuralı" id="okuma-secim"><button type="button" data-deger="none" aria-pressed="true">Sınır yok</button><button type="button" data-deger="700px" aria-pressed="false"><code>700px</code></button><button type="button" data-deger="60ch" aria-pressed="false"><code>60ch</code></button></div><div class="ayar" id="okuma-ayar"><label for="okuma-ayar-g">Yazı boyutu</label><input id="okuma-ayar-g" type="range" min="12" max="36" step="1" value="20"><output for="okuma-ayar-g"></output></div><p class="sonuc" id="okuma-sonuc" aria-live="polite"></p></div></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#aksiyom">Aksiyom nedir?</a></li><li><a href="#nereye">Kuralı nereye yazmalı?</a></li><li><a href="#gormeden">Görmeden tasarlamak</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif " id="aksiyom">
+<h2>Aksiyom nedir?</h2>
+<p>Geometri "iki noktadan bir doğru geçer" gibi birkaç kısa cümleyle başlar, gerisi onlardan çıkar. Makam da böyledir: hangi perdeleri kullanacağını, nerede duracağını söyler; hangi ezgiyi yazacağını söylemez.</p>
+<p>Tasarım aksiyomu da her yerde geçerli kısa bir cümledir: <strong>"Hiçbir satır 60 karakteri geçmesin."</strong> Hangi sayfada, hangi bileşende olduğu sorulmaz. Gücü istisnasız yayılmasından gelir.</p>
+<p>Cümlenin sınır koyduğuna, ölçü dayatmadığına dikkat et. Sabit genişlik telefonda taşar, yakınlaştırmayı bozar. <code>max-inline-size</code> ise "bundan fazlası olmasın" der ve gerisini tarayıcıya bırakır. Onun mikro yöneticisi değil, danışmanısın.</p>
+</section>
+
+<section class="yan" id="nereye">
+<div class="yan__kenar istif">
+<h2>Kuralı nereye yazmalı?</h2>
+<p>Cümle hazır. Onu CSS'in neresine yazacağın, ne kadarının gerçekten uygulanacağını belirler.</p>
+<p>Dört yaklaşımı dene. Mavi olanlar kurala uyuyor. Mercan renkliler ya sınırı aşan metinler ya da gereksiz yere daralmış kaplar.</p>
+<p>Sonuncusu istisna yazmaktan çekinmiyor. Az sayıda kabı dışarıda bırakmak, bütün metin öğelerini tek tek hatırlamaktan kolaydır.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="kapsam" id="kapsam"><div data-kap-ogesi><h4 data-metin class="olcu-siniri">Bu dönemin çalışma programı hazır</h4><p data-metin class="olcu-siniri">Her hafta bir usul ve bir ezgi çalışacağız, sonra birlikte seslendireceğiz.</p><ul data-kap-ogesi><li data-metin>Çalışma defterini her derste yanında bulundur</li></ul><blockquote data-metin>Müzik sessizlikten doğar ve sonunda yine sessizliğe döner</blockquote><div data-kap-ogesi class="kapsam__iki"><p data-metin class="olcu-siniri">Pazartesi günü ritim</p><p data-metin class="olcu-siniri">Perşembe günü ezgi</p></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Yaklaşım" id="kapsam-secim"><button type="button" data-deger="sinif" aria-pressed="true">Sınıfı elle ekle</button><button type="button" data-deger="liste" aria-pressed="false">Öğeleri say</button><button type="button" data-deger="yildiz" aria-pressed="false">Yalnız <code>*</code></button><button type="button" data-deger="istisna" aria-pressed="false"><code>*</code> ve istisnalar</button></div><pre class="canli-kod" tabindex="0"><code id="kapsam-kod"></code></pre><p class="sonuc" id="kapsam-sonuc" aria-live="polite"></p></div><figcaption>Alana sığsın diye deneydeki ölçü 24ch.</figcaption></figure></div>
+</section>
+
+<section class="yan" id="gormeden">
+<div class="yan__kenar istif">
+<h2>Görmeden tasarlamak</h2>
+<p>Aksiyom sana bir resim vermez, resimlerin ortak huyunu belirler. Nasıl görüneceklerini önceden bilemezsin: yazı boyutu, içerik, kap ve dil sende değil.</p>
+<p>Zar at. Her seferinde başka bir okur, başka bir ekran gelecek. Değişmeyen tek şey kural.</p>
+<p>Başlık ile paragrafın farklı yerlerde bitmesi de hata değil. <code>ch</code> yazı boyutuyla büyüdüğünden, büyük yazının 30 karakteri daha geniştir.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="zar" id="zar"><div class="zar__ic"><h4></h4><p></p></div></div></div><div class="deney__alt istif istif-dar"><div class="secim"><button class="dugme" type="button" id="zar-at">Zar at</button></div><p class="sonuc" id="zar-sonuc" aria-live="polite"></p></div><figcaption>Deneydeki kural: max-inline-size: 30ch. Kesikli çizgiler sınırı gösterir.</figcaption></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>:root {
+  --measure: 60ch;
+}
+
+/* Genel kural */
+* {
+  <mark>max-inline-size: var(--measure);</mark>
+}
+
+/* İstisnalar: metin değil, kap olanlar */
+html, body, div, header, nav, main, footer,
+section, article, aside, ul, ol, table, figure {
+  max-inline-size: none;
+}
+
+/* Elle gereken yerler için yardımcı */
+.max-inline-size\:measure {
+  max-inline-size: var(--measure);
+}</code></pre>
+<p>Değeri özel özellik yapınca Center ve Switcher gibi yerleşimler de aynı ölçüyü kullanır. Kararını değiştirirsen tek satır değişir.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p><code>ch</code> sıfır rakamının genişliğidir, ortalama harfin değil. Orantılı yazı tiplerinde sıfır çoğu harften geniş olduğu için 60ch'lik satıra genellikle 60'tan fazla karakter sığar. Yukarıdaki sayaçta da görüyorsun. Tam 60 istemiyorsan sorun değil, aralığın içinde kalmak yeter.</p>
+<p>Satırların kırılışını iyileştiren iki yeni değer var: başlıklarda <code>text-wrap: balance</code>⁠, paragraflarda <code>text-wrap: pretty</code>⁠. Tanımayan tarayıcı yok sayar, bu site başlıklarda ilkini kullanıyor.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

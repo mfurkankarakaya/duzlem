@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid | Düzlem</title>
+<meta name="description" content="Sığdığı kadar eşit genişlikte sütun kuran yerleşim.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/grid.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-grid.js"></script>
+</head>
+<body data-konu="grid">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Grid <span class="karsilik">ızgara</span></h1>
+<p class="giris">Kartları flex ile de sarabilirsin, Grid ile de. Çoğu genişlikte ikisi aynı görünür. Fark son satırda ortaya çıkar. Kart ekle, kabı daralt ve alttaki satıra bak.</p>
+<figure class="deney"><div class="deney__sahne "><div data-kap id="iki-kap" data-genislik="560" data-en-az="170"><div class="iki"><p>Flex</p><div class="iki__f" id="iki-f"></div><p>Grid</p><div class="iki__g" id="iki-g"></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim"><button class="dugme" type="button" id="iki-ekle">Kart ekle</button><button class="dugme" type="button" id="iki-cikar">Kart çıkar</button></div><p class="sonuc" id="iki-sonuc" aria-live="polite"></p></div></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#sert">Sert sınır</a></li><li><a href="#azoge">Az öğe kalınca</a></li><li><a href="#kartlar">Kart listesi</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Önce içerik, sonra ızgara</h2>
+<p>Basılı bir dergide önce ızgara çizilir, sonra içerik yerleştirilir. Bu mümkündür, çünkü sayfanın boyu da yazılar da bellidir. Web'de ikisi de belli değildir.</p>
+<p>Öğeleri elle ızgara çizgilerine yerleştirdikçe her ekran genişliği için yeni bir yerleştirme yazman gerekir. Burada tersini yapıyoruz: tek bir şey söylüyoruz, "sütunlar en az şu kadar olsun". Kaç sütun çıkacağına kap ve içerik birlikte karar veriyor. Izgara bir başlangıç değil, sonuç.</p>
+</section>
+
+<section class="yan" id="sert">
+<div class="yan__kenar istif">
+<h2>Sert sınır</h2>
+<p><code>minmax(250px, 1fr)</code> "en az 250 piksel, yer varsa daha geniş" demektir. Buradaki 250 bir öneri değil, sert bir sınır: kap 250'den dar olunca sütun küçülmez, <strong>taşar</strong>.</p>
+<p><code>min(250px, 100%)</code> ikisinden küçüğünü seçer. Geniş kapta 250px küçüktür, sınır odur. Dar kapta %100 küçüktür, sütun kaba uyar.</p>
+<p>Sütunun en azını büyütüp kabı daralt. Korkmadan 400px diyebildiğini göreceksin.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="sert-kap" data-genislik="420" data-en-az="140"><div class="sert" id="sert-k"><div>Saba</div><div>Hicaz</div><div>Uşşak</div><div>Rast</div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Sütun tanımı" id="sert-secim"><button type="button" data-deger="sert" aria-pressed="true"><code>minmax(en az, 1fr)</code></button><button type="button" data-deger="yumusak" aria-pressed="false"><code>minmax(min(en az, 100%), 1fr)</code></button></div><div class="ayar" id="sert-ayar"><label for="sert-ayar-g">En az</label><input id="sert-ayar-g" type="range" min="100" max="400" step="10" value="250"><output for="sert-ayar-g"></output></div><p class="sonuc" id="sert-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="azoge">
+<div class="yan__kenar istif">
+<h2>Az öğe kalınca</h2>
+<p>Kap beş sütun alıyor ama iki kart var. Boş sütunlar ne olacak? <code>auto-fit</code> onları çökertir ve kartlar yeri doldurur. <code>auto-fill</code> ise boş yerlerini korur, kartlar her zamanki genişliğinde kalır.</p>
+<p>Kitap <code>auto-fit</code> kullanır. Az sayıda kartın devleşmesini istemiyorsan tek sözcüğü değiştirmen yeter.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="azoge" id="azoge-k"><div>Rast</div><div>Hicaz</div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Doldurma" id="azoge-secim"><button type="button" data-deger="fit" aria-pressed="true"><code>auto-fit</code></button><button type="button" data-deger="fill" aria-pressed="false"><code>auto-fill</code></button></div><p class="sonuc" id="azoge-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="kartlar">
+<div class="yan__kenar istif">
+<h2>Kart listesi</h2>
+<p>Her göze bir Box, her Box'ın içine bir Stack koy: kart listesi hazır. Aynı satırdaki kartların boyu kendiliğinden eşittir, çünkü <code>align-items</code> varsayılan olarak <code>stretch</code>⁠'tir.</p>
+<p>Boylar eşit olunca Stack'in bölme özelliği de işe yarar ve düğmeler hizalanır. Üç yerleşim, üç ayrı iş.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="kartlar-kap" data-genislik="620" data-en-az="170"><div class="kartlar" id="kartlar-k"><div><b>Rast</b><p>Sakin ve dengeli.</p><i>Dinle</i></div><div><b>Hicaz</b><p>İkinci ve üçüncü perdesi arasındaki geniş adımdan tanınır.</p><i>Dinle</i></div><div><b>Uşşak</b><p>Halk ezgilerinde sık duyulur, ikinci perdesi biraz pes basılır.</p><i>Dinle</i></div><div><b>Saba</b><p>Hüzünlü.</p><i>Dinle</i></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="align-items" id="kartlar-secim"><button type="button" data-deger="stretch" aria-pressed="true"><code>stretch</code></button><button type="button" data-deger="start" aria-pressed="false"><code>start</code></button></div><p class="sonuc" id="kartlar-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.grid {
+  display: grid;
+  gap: var(--gap, 1.5rem);
+  /* en az --min kadar, ama kaptan asla geniş değil */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--min, 16rem), 100%), 1fr)
+  );
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;ul class="grid" role="list" style="--min: 14rem"&gt;
+  &lt;li class="box"&gt;
+    &lt;div class="stack"&gt;…&lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<p><code>min()</code> tanımayan çok eski bir tarayıcı bu satırı atlar ve tek sütun gösterir. İçerik kaybolmaz; bu iyi bir geri çekilmedir.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Bir zamanlar bu taşmayı çözmek için JavaScript ile kabın genişliğini izlemek gerekiyordu. Kitap o yöntemi (⁠<code>ResizeObserver</code>⁠) uzun uzun anlatıp ardından <code>min()</code> ile gerek kalmadığını söyler. Biz yalnız sonucu aldık.</p>
+<p><code>grid-gap</code> artık <code>gap</code> diye yazılıyor, eski adı da çalışır. Kartların içindeki başlık, metin ve düğmeleri de satır satır hizalamak istersen <code>subgrid</code> güncel tarayıcılarda kullanılabilir.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global ve yerel stil | Düzlem</title>
+<meta name="description" content="Bir CSS kuralının ulaşabildiği yer ile gücü arasındaki denge.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/global-yerel.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-global-yerel.js"></script>
+</head>
+<body data-konu="global-yerel">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Global ve yerel stil</h1>
+<p class="giris">Müdür hoparlörden konuşunca bütün okul duyar. Öğretmen sınıfa, sıra arkadaşın yalnız sana seslenir. CSS seçicileri de böyle: her birinin sesi başka bir yere kadar gider. Birini seç, kimlerin duyduğuna bak.</p>
+<figure class="deney"><div class="deney__sahne "><div class="okul" id="okul"><header data-o>üst bölüm</header><h2 data-o>Başlık</h2><p data-o>Birinci paragraf</p><p data-o class="vurgu">Vurgulu paragraf</p><ul data-o><li data-o>Madde</li><li data-o class="vurgu">Vurgulu madde</li></ul><p data-o id="tek">Tek paragraf</p><p data-o data-satir>Satır içi stilli</p></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Seçici" id="okul-secim"><button type="button" data-deger=":root" aria-pressed="true"><code>:root</code></button><button type="button" data-deger="*" aria-pressed="false"><code>*</code></button><button type="button" data-deger="p" aria-pressed="false"><code>p</code></button><button type="button" data-deger=".vurgu" aria-pressed="false"><code>.vurgu</code></button><button type="button" data-deger="#tek" aria-pressed="false"><code>#tek</code></button><button type="button" data-deger="[data-satir]" aria-pressed="false"><code>style="…"</code></button></div><div class="huni" id="huni" aria-hidden="true"></div><p class="sonuc" id="okul-sonuc" aria-live="polite"></p></div></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#kazanan">Kim kazanır?</a></li><li><a href="#katman">Üç katman</a></li><li><a href="#yerel">Duvarın arkası</a></li><li><a href="#ayar">Ayar, kopya değil</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Çok kişiye yumuşak, az kişiye güçlü</h2>
+<p>Yukarıdaki huniye dikkat et: ulaştığı yer daraldıkça kuralın gücü artıyor. Bu tesadüf değil, sağlıklı bir düzenin işareti. Geneli en üstte, hafif kurallarla söylersin; istisnayı aşağıda, dar ve güçlü kurallarla.</p>
+<p>Düzen tersine dönerse sıkıntı başlar. Herkese güçlü bir kuralla seslenirsen, tek bir kişiye başka bir şey söylemek için daha da yüksek sesle bağırman gerekir. Harry Roberts bu düzene ters üçgen (ITCSS) adını verdi.</p>
+</section>
+
+<section class="yan" id="kazanan">
+<div class="yan__kenar istif">
+<h2>Kim kazanır?</h2>
+<p>Yan sütundaki başlık büyük geliyor. <code>&lt;h2&gt;</code>yi <code>&lt;h3&gt;</code> yapmak cazip, ama başlık düzeyi görüntü değil <strong>yapı</strong> bildirir; ekran okuyucu kullanan biri belgenin düzenini oradan anlar.</p>
+<p>Üç kuralı açıp kapat. Kod gerçekten uygulanıyor, sonuç ölçülüyor.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="duello" id="duello"><aside class="kenar"><h2 class="boyut:temel">Bu hafta</h2><p>Çarşamba prova, cuma konser.</p></aside></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Kurallar" id="duello-ac"><button type="button" data-deger="oge" aria-pressed="true"><code>h2</code></button><button type="button" data-deger="baglam" aria-pressed="false"><code>.kenar h2</code></button><button type="button" data-deger="yardimci" aria-pressed="false"><code>.boyut\:temel</code></button></div><pre class="canli-kod" tabindex="0"><code id="duello-kod"></code></pre><p class="sonuc" id="duello-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="katman">
+<h2>Üç katman</h2>
+<p>Bu sitedeki her stil şu üç katmandan birine ait. Yazılış sıraları da böyle.</p>
+<pre data-kod="CSS"><code>/* 1. Evrensel: herkes için, en hafif seçicilerle */
+:root {
+  --boyut-temel: 1rem;
+  --boyut-buyuk: 2.25rem;
+}
+h2 { font-size: var(--boyut-buyuk); }
+
+/* 2. Yerleşim ilkelleri: çocukların dizilişi */
+.stack &gt; * + * { margin-block-start: var(--space, 1.5rem); }
+
+/* 3. Yardımcı sınıflar: son dokunuş, sözü kesin */
+.boyut\:temel { <mark>font-size: var(--boyut-temel) !important;</mark> }</code></pre>
+<p>Yardımcı sınıfın adı, yaptığı işi okur gibi söylüyor: özellik, iki nokta, değer. CSS'te iki noktanın önüne ters eğik çizgi koymak gerekir. <code>!important</code> burada kaçamak değil, niyettir: bu sınıf en son sözü söylemek için var.</p>
+<p>Yardımcı sınıfları baştan yazma, ihtiyaç duydukça ekle. Bütün tasarımı yardımcı sınıflarla kurmak da bir yoldur ve bazı ekiplerde iyi çalışır. Bu sitede izlediğimiz yol, genel kuralların çoğu işi kendiliğinden yapması ve yardımcıların istisnaya kalmasıdır.</p>
+</section>
+
+<section class="yan" id="yerel">
+<div class="yan__kenar istif">
+<h2>Duvarın arkası</h2>
+<p>Stili bir yere hapsetmenin üç klasik yolu var. <code>id</code> seçici tek öğeye işler ve özgüllüğü çok yüksektir. <code>style</code> özniteliği yalnız kendi öğesine işler, bakımı zordur. Shadow DOM ise öğenin çevresine duvar örer: içerideki dışarı sızmaz, dışarıdaki de içeri giremez.</p>
+<p>Ama duvar tam değildir. Üç kuralı aç, hangisinin içeri geçtiğini gör. Sağdaki paragraf gerçek bir Shadow DOM içinde.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="duvar" id="duvar"><div><p class="ikincil duvar__ad">Sıradan DOM</p><div class="duvar__yer"><p>Merhaba</p></div></div><div><p class="ikincil duvar__ad">Shadow DOM</p><div class="duvar__yer duvar__golge" id="golge"></div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Dışarıdaki kurallar" id="duvar-ac"><button type="button" data-deger="secici" aria-pressed="true"><code>p { background: … }</code></button><button type="button" data-deger="miras" aria-pressed="false"><code>div { font-style: italic }</code></button><button type="button" data-deger="ozel" aria-pressed="false"><code>--vurgu: …</code></button></div><p class="sonuc" id="duvar-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="ayar">
+<div class="yan__kenar istif">
+<h2>Ayar, kopya değil</h2>
+<p>İlkelleri bileşen olarak yazdığında her örneğin kendi ayarı olabilir: <code>space</code>⁠, <code>threshold</code>⁠, <code>ratio</code>⁠. İşin püf noktası, stili <strong>örnek</strong> başına değil <strong>ayar</strong> başına üretmektir.</p>
+<p>Aynı ayarı paylaşan yüz Stack için tek bir kural yeter. Aralarındaki fark zaten içerikleridir.</p>
+<p>Birkaç Stack ekle, soldaki liste ile sağdaki stil sayısını karşılaştır.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="fabrika"><div><p class="ikincil">Sayfadaki örnekler</p><ol id="fabrika-ornek"></ol></div><div><p class="ikincil">Üretilen stiller</p><ul id="fabrika-stil"></ul></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" id="fabrika-ekle"><button type="button" data-deger="1rem">+ <code>space="1rem"</code></button><button type="button" data-deger="2rem">+ <code>space="2rem"</code></button><button type="button" data-deger="3rem">+ <code>space="3rem"</code></button><button type="button" data-deger="">Boşalt</button></div><p class="sonuc" id="fabrika-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>CSS'e bu katmanlar için resmî bir araç geldi: <code>@layer evrensel, ilkel, yardimci;</code>⁠. Sonra yazılan katman, seçicisi ne kadar zayıf olursa olsun öncekini yener. Büyük projelerde <code>!important</code> ihtiyacını azaltır; önemli kurallarda sıranın tersine döndüğünü unutma.</p>
+<p><code>@scope</code> ise bir kuralı Shadow DOM'a gerek kalmadan belli bir bölgeyle sınırlar. İkisi de bu sitenin hedeflediği eski tahtalarda yok, bu yüzden kitaptaki yalın düzeni koruduk.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

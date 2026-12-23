@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Düzlem: CSS yerleşimini deneyerek öğren</title>
+<meta name="description" content="CSS yerleşimini çekerek, bozarak ve onararak öğreten, çevrimdışı çalışan Türkçe rehber.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="css/jetonlar.css">
+<link rel="stylesheet" href="css/ilkeller.css">
+<link rel="stylesheet" href="css/arayuz.css">
+<link rel="stylesheet" href="css/ana.css">
+<script defer src="js/harita.js"></script>
+<script defer src="js/arayuz.js"></script>
+<script defer src="js/araclar.js"></script>
+<script defer src="js/sayfa-ana.js"></script>
+</head>
+<body data-konu="">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="yan acilis">
+  <div class="yan__kenar istif">
+    <h1>CSS yerleşimini elinle öğren</h1>
+    <p class="giris">Buradaki küçük siteyi sarı tutamacından tutup daralt. Menü sarılır, yan sütun aşağı iner, kartlar tek sütuna geçer.</p>
+    <p>Bunu yapan bir ekran genişliği sorgusu yok. Her parça yalnızca <strong>içinde bulunduğu kaba</strong> bakıyor. Düzlem baştan sona bu fikri anlatır: tarayıcıya emir verme, öneri ver.</p>
+  </div>
+  <div class="yan__ana">
+    <figure class="deney">
+      <div class="deney__sahne">
+        <div data-kap id="koro" data-genislik="760" data-en-az="200">
+          <div class="koro">
+            <div class="koro__ust"><strong>Ezgi Korosu</strong><span class="koro__menu"><span>Konserler</span><span>Provalar</span><span>Katıl</span></span></div>
+            <div class="koro__govde">
+              <div class="koro__yan"><strong>Bu hafta</strong><span>Prova çarşamba 15.30'da, müzik sınıfında.</span></div>
+              <div class="koro__ana">
+                <strong class="koro__baslik">Bahar konseri için sesini duyur</strong>
+                <span>Nota bilmen gerekmiyor. Gel, bir şarkı söyle, yerini birlikte bulalım.</span>
+                <div class="koro__kartlar"><span>Soprano</span><span>Alto</span><span>Tenor</span><span>Bas</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="deney__alt istif istif-dar">
+        <p class="sonuc" id="koro-sonuc" aria-live="polite">Tutamacı ya da kaydırıcıyı oynat.</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="istif">
+  <h2>Renkler her sayfada aynı şeyi söyler</h2>
+  <ul class="anahtar kume">
+    <li><i style="background-color:var(--kutu)"></i>Kutu, içerik</li>
+    <li><i style="background-color:var(--bosluk)"></i>Boşluk</li>
+    <li><i style="background-color:var(--tasma)"></i>Taşma, hata</li>
+    <li><i style="background-color:var(--dogru)"></i>Doğru sonuç</li>
+  </ul>
+</section>
+
+<section class="istif" id="harita">
+  <h2>Temeller</h2>
+  <p>Yerleşimlerin dayandığı altı fikir. CSS'e yeni dönüyorsan buradan başla.</p>
+  <ul class="harita izgara" data-harita="temel"></ul>
+</section>
+
+<section class="istif">
+  <h2>Yerleşimler</h2>
+  <p>Her biri tek iş yapan on iki parça. Birbirinin içine girince sayfa olurlar.</p>
+  <ul class="harita izgara" data-harita="yerlesim"></ul>
+</section>
+
+<section class="istif">
+  <h2>Araçlar</h2>
+  <p>Hangi parçayı seçeceğini bilemediğinde ve öğrendiklerini birleştirmek istediğinde.</p>
+  <ul class="harita izgara" data-harita="arac"></ul>
+</section>
+
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

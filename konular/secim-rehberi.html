@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangi yerleşimi seçmeliyim? | Düzlem</title>
+<meta name="description" content="Birkaç soruyla doğru CSS yerleşimini bulma rehberi ve on iki yerleşimin kopya kâğıdı.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/yerlesimler.css">
+<link rel="stylesheet" href="../css/secim-rehberi.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/kodlar.js"></script>
+<script defer src="../js/sayfa-secim-rehberi.js"></script>
+</head>
+<body data-konu="secim-rehberi">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Hangi yerleşimi seçmeliyim?</h1>
+<p class="giris">Ekrandaki şeyin adını sorma, ne yapmasını istediğini sor. "Menü" bir yerleşim değildir; "sığmayınca alt satıra insin" ise bir yerleşimdir.</p>
+<div class="sorgu kutu istif" id="sorgu"><div class="sorgu__yol" id="sorgu-yol"></div><div id="sorgu-govde" aria-live="polite" class="istif"></div></div>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#ayni">Aynı öğeler, altı yerleşim</a></li><li><a href="#ciftler">Karışan çiftler</a></li><li><a href="#kagit">Kopya kâğıdı</a></li></ul></nav>
+
+<section class="yan" id="ayni">
+<div class="yan__kenar istif">
+<h2>Aynı öğeler, altı yerleşim</h2>
+<p>HTML hep aynı: bir kap, içinde dört öğe. Değişen yalnızca kabın sınıfı.</p>
+<p>Kabı daraltarak dene. Fark geniş kapta değil, yer daraldığında ortaya çıkar: kimi sarar, kimi döner, kimi kayar.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="ayni-kap" data-genislik="560" data-en-az="170"><div id="ayni-ic"><div class="parca">Rast</div><div class="parca">Nihavent makamı</div><div class="parca">Hicaz</div><div class="parca">Saba</div></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Yerleşim" id="ayni-secim"><button type="button" data-deger="cluster" aria-pressed="true">Cluster</button><button type="button" data-deger="grid" aria-pressed="false">Grid</button><button type="button" data-deger="switcher" aria-pressed="false">Switcher</button><button type="button" data-deger="stack" aria-pressed="false">Stack</button><button type="button" data-deger="reel" aria-pressed="false">Reel</button><button type="button" data-deger="sidebar" aria-pressed="false">Sidebar</button></div><p class="sonuc" id="ayni-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="ciftler">
+<h2>Karışan çiftler</h2>
+<div class="tablo-kap" tabindex="0" role="region" aria-label="Karışan yerleşim çiftleri"><table><thead><tr><th scope="col">Çift</th><th scope="col">Sorulacak soru</th><th scope="col">Cevap</th></tr></thead><tbody><tr><th scope="row">Cluster ile Grid</th><td>Öğeler kendi boyunda mı kalsın, sütunlara mı otursun?</td><td>Etiket, düğme: Cluster. Kart: Grid.</td></tr><tr><th scope="row">Switcher ile Grid</th><td>Az sayıda ve eşit ağırlıkta mı?</td><td>İki, üç, dört öğe birlikte dönsün: Switcher. Sayısı belirsiz liste: Grid.</td></tr><tr><th scope="row">Sidebar ile Switcher</th><td>İki öğe eşit mi?</td><td>Biri yardımcıysa Sidebar, ikisi denkse Switcher.</td></tr><tr><th scope="row">Center ile Cover</th><td>Hangi eksende ortalıyorsun?</td><td>Yatay: Center. Dikey: Cover. İkisi de: Cover içinde Center.</td></tr><tr><th scope="row">Cover ile Imposter</th><td>Altında başka içerik var mı?</td><td>Yoksa Cover. Bir şeyin üstünü örtüyorsan Imposter.</td></tr><tr><th scope="row">Box ile Frame</th><td>Boyu içerik mi belirlesin, oran mı?</td><td>İçerik: Box. Oran: Frame; içerik kırpılabilir.</td></tr><tr><th scope="row">Cluster ile Reel</th><td>Sığmayan nereye gitsin?</td><td>Alt satıra: Cluster. Yana: Reel.</td></tr></tbody></table></div>
+</section>
+
+<section class="istif " id="kagit">
+<h2>Kopya kâğıdı</h2>
+<p>On ikisi bir arada. Kodlar bu sitenin de kullandığı kodlar; tek dosya olarak alıp projene koyabilirsin.</p>
+<div class="secim"><button class="dugme" type="button" id="hepsi">On iki yerleşimi kopyala</button></div><div class="kagitlar"><details class="kagit"><summary><strong>Stack</strong> <span class="karsilik">istif</span><span class="kagit__is">Alt alta duranların arasını açar</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack &gt; * {
+  margin-block: 0;
+}
+
+/* yalnız önünde kardeşi olana boşluk ver */
+.stack &gt; * + * {
+  margin-block-start: var(--space, 1.5rem);
+}</code></pre><p><a class="dokunulur" href="stack.html">Stack konusuna git</a></p></div></details><details class="kagit"><summary><strong>Box</strong> <span class="karsilik">kutu</span><span class="kagit__is">İçeriği kenardan uzaklaştırır, sınır çizer</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.box {
+  padding: var(--pad, 1.5rem);
+  border: 1px solid;
+  /* yüksek kontrast modunda zemin silinse de kutu görünsün */
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+
+/* renk tek yerden, kutunun kendisinden değişsin */
+.box * {
+  color: inherit;
+}</code></pre><p><a class="dokunulur" href="box.html">Box konusuna git</a></p></div></details><details class="kagit"><summary><strong>Center</strong> <span class="karsilik">orta sütun</span><span class="kagit__is">Okunur genişlikte sütun, yatayda ortada</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.center {
+  /* ölçülen şey metnin kendisi, kenar payı dışına eklenir */
+  box-sizing: content-box;
+  max-inline-size: var(--measure, 60ch);
+  /* yalnız yatayı ortala, dikey boşluğa dokunma */
+  margin-inline: auto;
+  padding-inline: var(--gutter, 1rem);
+}</code></pre><p><a class="dokunulur" href="center.html">Center konusuna git</a></p></div></details><details class="kagit"><summary><strong>Cluster</strong> <span class="karsilik">küme</span><span class="kagit__is">Farklı boydaki öğeleri sözcük gibi sarar</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, 1rem);
+  justify-content: flex-start;
+  align-items: center;
+}</code></pre><p><a class="dokunulur" href="cluster.html">Cluster konusuna git</a></p></div></details><details class="kagit"><summary><strong>Sidebar</strong> <span class="karsilik">yan sütun</span><span class="kagit__is">Biri dar ve sabit, öteki kalanı alır</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, 1.5rem);
+}
+
+/* dar olan: ideal genişliğini korur */
+.sidebar &gt; :first-child {
+  flex-basis: var(--side, 16rem);
+  flex-grow: 1;
+}
+
+/* geniş olan: kalan yerin neredeyse tamamını alır */
+.sidebar &gt; :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  /* kabın yarısından daralacaksa alt satıra iner */
+  min-inline-size: var(--content-min, 50%);
+}</code></pre><p><a class="dokunulur" href="sidebar.html">Sidebar konusuna git</a></p></div></details><details class="kagit"><summary><strong>Switcher</strong> <span class="karsilik">makas</span><span class="kagit__is">Hepsi yan yana ya da hepsi alt alta</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, 1.5rem);
+}
+
+.switcher &gt; * {
+  flex-grow: 1;
+  /* kap eşikten darsa dev bir artı, genişse 0 */
+  flex-basis: calc((var(--threshold, 30rem) - 100%) * 999);
+}
+
+/* dörtten çok öğe varsa hep alt alta */
+.switcher &gt; :nth-last-child(n + 5),
+.switcher &gt; :nth-last-child(n + 5) ~ * {
+  flex-basis: 100%;
+}</code></pre><p><a class="dokunulur" href="switcher.html">Switcher konusuna git</a></p></div></details><details class="kagit"><summary><strong>Cover</strong> <span class="karsilik">kapak</span><span class="kagit__is">Asıl öğe dikeyde ortada, başlık ve altlık kenarda</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.cover {
+  display: flex;
+  flex-direction: column;
+  min-block-size: var(--min-height, 100vh);
+  padding: var(--cover-space, 1.5rem);
+}
+
+.cover &gt; * {
+  margin-block: var(--cover-space, 1.5rem);
+}
+
+/* baştaki ve sondaki, asıl öğe değilse kenara dayanır */
+.cover &gt; :first-child:not(.cover-main) {
+  margin-block-start: 0;
+}
+
+.cover &gt; :last-child:not(.cover-main) {
+  margin-block-end: 0;
+}
+
+/* asıl öğeyi iki yandan iten yaylar */
+.cover &gt; .cover-main {
+  margin-block: auto;
+}</code></pre><p><a class="dokunulur" href="cover.html">Cover konusuna git</a></p></div></details><details class="kagit"><summary><strong>Grid</strong> <span class="karsilik">ızgara</span><span class="kagit__is">Çok sayıda karta eşit sütunlar</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.grid {
+  display: grid;
+  gap: var(--gap, 1.5rem);
+  /* en az --min kadar, ama kaptan asla geniş değil */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--min, 16rem), 100%), 1fr)
+  );
+}</code></pre><p><a class="dokunulur" href="grid.html">Grid konusuna git</a></p></div></details><details class="kagit"><summary><strong>Frame</strong> <span class="karsilik">çerçeve</span><span class="kagit__is">Sabit oranlı pencere, fazlasını kırpar</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.frame {
+  aspect-ratio: var(--ratio, 16 / 9);
+  overflow: hidden;
+  /* resim olmayan içerik ortada dursun */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.frame &gt; img,
+.frame &gt; video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}</code></pre><p><a class="dokunulur" href="frame.html">Frame konusuna git</a></p></div></details><details class="kagit"><summary><strong>Reel</strong> <span class="karsilik">şerit</span><span class="kagit__is">Tek satır, yana kayar</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.reel {
+  display: flex;
+  gap: var(--gap, 1rem);
+  overflow-x: auto;
+}
+
+/* küçülme yok: sığmayan yana uzar */
+.reel &gt; * {
+  flex: 0 0 var(--item, auto);
+}</code></pre><p><a class="dokunulur" href="reel.html">Reel konusuna git</a></p></div></details><details class="kagit"><summary><strong>Imposter</strong> <span class="karsilik">bindirme</span><span class="kagit__is">İçeriğin üstüne konur, ortalanır</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>/* üstüne konacağı kap: position: relative */
+.imposter {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  /* kaptan taşma, gerekirse kendi içinde kay */
+  max-inline-size: calc(100% - var(--margin, 1rem) * 2);
+  max-block-size: calc(100% - var(--margin, 1rem) * 2);
+  overflow: auto;
+  /* Stack ya da Cover içindeyse oradan gelen boşluğu alma */
+  margin-block: 0;
+}</code></pre><p><a class="dokunulur" href="imposter.html">Imposter konusuna git</a></p></div></details><details class="kagit"><summary><strong>Icon</strong> <span class="karsilik">ikon</span><span class="kagit__is">Yazının yanında harf boyunda çizim</span></summary><div class="kagit__ic istif istif-dar"><pre data-kod="CSS"><code>.icon {
+  /* büyük harf boyu: önce yaklaşık değer, destek varsa kesini */
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  inline-size: 1cap;
+  block-size: 1cap;
+}
+
+/* aralığı elle vermek istersen */
+.with-icon {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.with-icon .icon {
+  margin-inline-end: var(--space, 0.5em);
+}</code></pre><p><a class="dokunulur" href="icon.html">Icon konusuna git</a></p></div></details></div>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

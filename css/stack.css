@@ -1,0 +1,41 @@
+.tamir { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); align-items: start; }
+.kart { padding: 1.5rem; background-color: var(--yuzey); border: 1px solid var(--cizgi-guclu); }
+.kart > * { margin: 0; padding-block: 0.4rem; padding-inline: 0.85rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; }
+.kart ul { padding-inline-start: 2.1rem; }
+.kart__dugme { text-align: center; }
+
+.canli-kod { min-block-size: 6em; }
+
+/* Seçici çözücü */
+.agac div { padding: 0.5rem 0.9rem; color: var(--metin); background-color: var(--yuzey); border: 1px solid var(--cizgi-guclu); }
+.agac { padding: 1rem; border: 1px solid var(--cizgi-guclu); }
+.agac div { font-weight: 600; }
+.agac div[data-secili] { background-color: var(--kutu); color: var(--koyu); }
+.agac[data-secili] { background-color: var(--kutu); }
+.agac[data-bosluk="cocuk"] > * + *,
+.agac[data-bosluk="torun"] * + * { margin-block-start: 1.5rem; }
+
+/* Form: iki istif iç içe. 1lh = satır yüksekliği = 1.5rem */
+.form { max-inline-size: 24rem; padding: 1.25rem; background-color: var(--yuzey); }
+.form__dis > * + * { margin-block-start: calc(var(--dis, 1) * 1.5rem); }
+.form__ic > * { display: block; }
+.form__ic > span { font-weight: 600; }
+.form__ic > * + * { margin-block-start: calc(var(--ic, 0.25) * 1.5rem); }
+.form__ic i { block-size: 2.25rem; background-color: var(--cukur); border: 1px solid var(--cizgi-guclu); }
+
+/* Ayrıcalık */
+.istisna { display: flex; flex-direction: column; }
+.istisna button { min-block-size: var(--dokunma); text-align: start; padding: 0.4rem 1rem; border: 0; background-color: var(--kutu); color: var(--koyu); font-weight: 600; cursor: pointer; }
+.istisna > * { margin-block: 0; }
+.istisna > * + * { margin-block-start: var(--space, 1rem); }
+.istisna button[aria-pressed="true"] { --space: 2.5rem; font-weight: 800; }
+.istisna[data-kapsam="iki"] button[aria-pressed="true"] + * { --space: 2.5rem; }
+
+/* Bölme */
+.bol { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); }
+.bol__kart { display: flex; flex-direction: column; min-inline-size: 0; padding: 0.75rem; background-color: var(--yuzey); border: 1px solid var(--cizgi-guclu); }
+.bol__kart > * { margin-block: 0; }
+.bol__kart > * + * { margin-block-start: 0.75rem; }
+.bol__kart > span { padding: 0.5rem 0.75rem; background-color: var(--kutu); color: var(--koyu); font-weight: 600; text-align: center; }
+.bol[data-bol="1"] .bol__kart > :nth-child(1),
+.bol[data-bol="2"] .bol__kart > :nth-child(2) { margin-block-end: auto; }

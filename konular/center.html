@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-kok="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Center | Düzlem</title>
+<meta name="description" content="Okunur genişlikte, yatayda ortalanmış bir sütun.">
+<meta name="author" content="Furkan KARAKAYA">
+<meta name="theme-color" content="#1f2b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23e9b65c' d='M2 2h24v24H2z'/%3E%3Cpath fill='%238ec5d6' d='M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.style.setProperty('--yazi-orani',Number(localStorage.getItem('duzlem:yazi'))||1)}catch(e){}</script>
+<link rel="stylesheet" href="../css/jetonlar.css">
+<link rel="stylesheet" href="../css/ilkeller.css">
+<link rel="stylesheet" href="../css/arayuz.css">
+<link rel="stylesheet" href="../css/center.css">
+<script defer src="../js/harita.js"></script>
+<script defer src="../js/arayuz.js"></script>
+<script defer src="../js/araclar.js"></script>
+<script defer src="../js/sayfa-center.js"></script>
+</head>
+<body data-konu="center">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <div class="orta">
+    <div class="kume kume-iki-uc">
+      <a class="marka" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#e9b65c" d="M2 2h24v24H2z"/><path fill="#8ec5d6" d="M2 2h9v24H2zM15 2h11v10H15zM15 16h11v10H15z"/></svg>Düzlem</a>
+      <div class="kume" data-ust></div>
+    </div>
+    <div data-menu hidden></div>
+  </div>
+</header>
+<noscript><p class="orta">Deneyler JavaScript ile çalışır. Metinleri JavaScript kapalıyken de okuyabilirsin.</p></noscript>
+<main id="icerik" class="orta">
+<div class="istif istif-bolum">
+
+<section class="istif">
+<h1>Center <span class="karsilik">orta sütun</span></h1>
+<p class="giris">Üst üste üç öğe, aralarını bir Stack açıyor. Ortadakini ortalamak için herkesin bildiği satırı ekle: <code>margin: 0 auto</code>⁠. Ortalandı, ama bir şey bozuldu.</p>
+<figure class="deney"><div class="deney__sahne "><div class="izli" id="ezme"><div class="ezme"><p class="parca">Yıl sonu konseri</p><p class="parca ezme__o">Bu yıl on iki sınıf sahneye çıkıyor</p><p class="parca">Giriş ücretsizdir</p></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Ortalama kuralı" id="ezme-secim"><button type="button" data-deger="yok" aria-pressed="true">Ortalama</button><button type="button" data-deger="kisa" aria-pressed="false"><code>margin: 0 auto</code></button><button type="button" data-deger="mantik" aria-pressed="false"><code>margin-inline: auto</code></button></div><p class="sonuc" id="ezme-sonuc" aria-live="polite"></p></div></figure>
+</section>
+
+<nav aria-label="Bu sayfada"><ul class="sayfada kume"><li><a href="#yazi">Yazıyı mı, sütunu mu?</a></li><li><a href="#pay">Dar kapta kenar payı</a></li><li><a href="#ic">İçindekileri ortalamak</a></li><li><a href="#kod">Kopyalanacak kod</a></li></ul></nav>
+
+<section class="istif ">
+<h2>Yalnız gerekeni söyle</h2>
+<p><code>margin: 0 auto</code> dört şey birden söyler. İkisini istedin: solu ve sağı otomatik yap. Öteki ikisini istemeden söyledin: üstü ve altı sıfırla. Stack'in verdiği boşluk da böyle silindi.</p>
+<p>Kısa yazımlar birkaç harf kazandırır, karşılığında dokunmak istemediğin değerlere de dokunur. <code>margin-inline: auto</code> ise yalnız kendi ekseninde konuşur. Bir yerleşimin ötekilerle geçinmesi buna bağlı.</p>
+<p><code>auto</code> burada küçük bir hesap makinesidir: "kalan yeri ölç, ikiye böl, iki yana koy." Sayıyı sen vermiyorsun.</p>
+</section>
+
+<section class="yan" id="yazi">
+<div class="yan__kenar istif">
+<h2>Yazıyı mı, sütunu mu?</h2>
+<p>Ortalamak deyince iki ayrı şey kastedilebilir. <code>text-align: center</code> her satırı kendi içinde ortalar. Center ise sütunu ortalar, içindeki yazı başlangıç kenarına dayalı kalır.</p>
+<p>Göz, her satırın sonunda bir sonrakinin başını arar. Beyaz noktalar o başlangıçları gösteriyor. Dizek üzerinde her satırın başka yerden başladığı bir nota düşün.</p>
+<p>Başlık ve tek satırlık çağrılar ortalanabilir. Paragraf ortalanmaz.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="izli" id="goz"><p class="goz">Bağlama teknesi oyularak ya da yapraklar yapıştırılarak yapılır. Sapı uzundur ve perdeleri misinayla bağlanır. Perdeler kaydırılabildiği için aynı çalgıyla farklı yörelerin sesleri çalınabilir. Tezene ya da parmak kullanılır.</p></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Ortalanan" id="goz-secim"><button type="button" data-deger="yazi" aria-pressed="true">Yazı: <code>text-align: center</code></button><button type="button" data-deger="sutun" aria-pressed="false">Sütun: Center</button></div><p class="sonuc" id="goz-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="yan" id="pay">
+<div class="yan__kenar istif">
+<h2>Dar kapta kenar payı</h2>
+<p>Kap daralınca <code>auto</code> boşluklar sıfıra iner ve metin kenara yapışır. En az bir pay bırakmak için <code>calc(auto + 1rem)</code> yazamazsın, <code>auto</code> hesaba girmez. <code>padding</code> ekleyebilirsin.</p>
+<p>Burada <code>box-sizing</code> önem kazanıyor. <code>border-box</code> iken pay, ölçünün <strong>içinden</strong> yenir ve satır kısalır. Center'ın koruması gereken şey tam da o ölçüdür. Bu yüzden bilerek <code>content-box</code>⁠'a döneriz: pay dışarıya eklenir.</p>
+<p>Kabı geniş ve dar tutarak üçünü karşılaştır.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div data-kap id="pay-kap" data-genislik="560" data-en-az="180"><div class="pay" id="pay-o"><span>Ölçü burada korunmalı</span></div></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="Kenar payı" id="pay-secim"><button type="button" data-deger="yok" aria-pressed="true">Pay yok</button><button type="button" data-deger="ic" aria-pressed="false"><code>padding</code>⁠, <code>border-box</code></button><button type="button" data-deger="dis" aria-pressed="false"><code>padding</code>⁠, <code>content-box</code></button></div><p class="sonuc" id="pay-sonuc" aria-live="polite"></p></div><figcaption>Deneydeki ölçü 24ch, pay 1.5rem. Mavi alan metnin genişliği, sarı alan kenar payı.</figcaption></figure></div>
+</section>
+
+<section class="yan" id="ic">
+<div class="yan__kenar istif">
+<h2>İçindekileri ortalamak</h2>
+<p>Sütun ortada ama içindeki küçük düğme hâlâ solda. Onu da ortalamak için sütunu bir flex kabına çevirip <code>align-items: center</code> verebilirsin. Buna <strong>içten ortalama</strong> diyelim: her öğe kendi doğal genişliğiyle ortalanır.</p>
+<p>Paragraf değişmez, çünkü zaten bütün genişliği doldurur.</p>
+</div>
+<div class="yan__ana"><figure class="deney"><div class="deney__sahne "><div class="icten" id="icten"><p class="parca">Seçmelere katılmak için formu doldur, sonra gün ve saatini öğretmenine bildir.</p><span class="icten__resim">♪</span><span class="parca">Formu aç</span></div></div><div class="deney__alt istif istif-dar"><div class="secim" role="group" aria-label="İçten ortalama" id="icten-secim"><button type="button" data-deger="" aria-pressed="true">Kapalı</button><button type="button" data-deger="acik" aria-pressed="false">Açık</button></div><p class="sonuc" id="icten-sonuc" aria-live="polite"></p></div></figure></div>
+</section>
+
+<section class="istif " id="kod">
+<h2>Kopyalanacak kod</h2>
+<pre data-kod="CSS"><code>.center {
+  /* ölçülen şey metnin kendisi, kenar payı dışına eklenir */
+  box-sizing: content-box;
+  max-inline-size: var(--measure, 60ch);
+  /* yalnız yatayı ortala, dikey boşluğa dokunma */
+  margin-inline: auto;
+  padding-inline: var(--gutter, 1rem);
+}</code></pre>
+<pre data-kod="CSS"><code>/* İsteğe bağlı: içindekileri doğal genişlikleriyle ortala */
+.center-icten {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}</code></pre>
+<pre data-kod="HTML"><code>&lt;div class="center"&gt;
+  &lt;div class="stack"&gt;
+    &lt;h1&gt;Başlık&lt;/h1&gt;
+    &lt;p&gt;Metin…&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>Tek sütunlu bir sayfanın neredeyse tamamı budur: Center içinde bir Stack. Dikey ortalama Center'ın işi değil, onun için Cover var. İkisi iç içe girince öğe tam ortaya gelir.</p>
+</section>
+
+<section class="istif ">
+<h2>Uzağa giden içerik</h2>
+<p>İçeriği başlangıç kenarından uzaklaştırınca, ekranı çok yakınlaştırmış biri onu hiç görmeyebilir ve orada olduğunu da bilemez. Kabın sabit genişliği olmadığı sürece sorun çıkmaz, çünkü yakınlaştırınca sütun da ekrana sığar. Sabit genişlik vermemek için bir sebep daha.</p>
+</section>
+
+<section class="istif bugun">
+<h2>Bugün</h2>
+<p>Ortalamanın bugün en kısa yolu Grid ile iki satır: <code>display: grid; place-items: center</code>⁠. Tek bir öğeyi kutusunun ortasına koymak için güzeldir. Ama ölçüyü ve kenar payını sana vermez; okuma sütunu için Center hâlâ daha doğru araç.</p>
+<p><code>max-inline-size</code> ile payı tek satırda birleştirmek de mümkün: <code>inline-size: min(60ch, 100% - 2rem)</code>⁠. Kısa ve anlaşılır bir seçenek, <code>box-sizing</code> ayrıntısını da düşündürmez.</p>
+</section>
+
+<nav class="gecis kume kume-iki-uc" data-gecis aria-label="Konular arasında geçiş"></nav>
+</div>
+</main>
+<footer class="alt">
+  <div class="orta">
+    <p>Düzlem, <strong>Furkan KARAKAYA</strong> tarafından Heydon Pickering ve Andy Bell'in <cite>Every Layout</cite> (3. baskı) kitabındaki fikirlerden yola çıkılarak hazırlanmış bağımsız bir Türkçe çalışmadır. Anlatım, çizimler, örnekler ve kod bu site için özgün olarak yazıldı.</p>
+  </div>
+</footer>
+</body>
+</html>

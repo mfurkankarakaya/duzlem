@@ -1,0 +1,20 @@
+.makas, .ara__s, .ara__m, .adet { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.makas { background-color: var(--bosluk); }
+.makas > *, .ara__s > *, .ara__m > *, .adet > * { padding: 0.85rem 0.5rem; background-color: var(--kutu); color: var(--koyu); font-weight: 700; text-align: center; }
+.makas > * { flex: 1 1 calc((var(--esik, 320px) - 100%) * 999); }
+.formul { font-family: var(--kod); overflow-wrap: anywhere; }
+.formul b { color: var(--bosluk); font-weight: 400; }
+
+.ara p { margin: 0 0 0.4rem; }
+.ara { padding: 0.75rem; }
+.ara__s { margin-block-end: 1rem; }
+.ara__s > * { flex: 1 1 8rem; }
+.ara__m > * { flex: 1 1 calc((25.5rem - 100%) * 999); }
+.ara__s > [data-hata] { background-color: var(--tasma); }
+
+.adet > * { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; line-height: 1.25; }
+.adet[data-sorgu] > :nth-last-child(n + 5),
+.adet[data-sorgu] > :nth-last-child(n + 5) ~ * { flex-basis: 100%; }
+.adet[data-genis] > :nth-child(2) { flex-grow: 2; }
+.adet small { display: block; font-size: 0.85rem; font-weight: 600; }
+.adet > [data-secili] { background-color: var(--metin); }
